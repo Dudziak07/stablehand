@@ -1,6 +1,6 @@
 # Platform card: OpenAI Codex CLI
 
-Last verified: 2026-11-26 (`codex-cli 0.172.0`). When a detail matters and may be stale, ask the `platform-researcher` agent to re-check it.
+Last verified: 2026-12-03 (`codex-cli 0.173.0`). When a detail matters and may be stale, ask the `platform-researcher` agent to re-check it.
 
 Primary sources:
 - developers.openai.com/codex (CLI, `AGENTS.md`, skills, subagents, config, plugins, hooks);
@@ -80,8 +80,9 @@ Primary sources:
 
 ## 6. Plugins, hooks, and MCP
 - **Plugins (`codex plugin`):** bundle `skills/`, optional `.mcp.json`, and `hooks/hooks.json` with a `plugin.json` (or `.codex-plugin/plugin.json`) manifest; local/team marketplaces use `.agents/plugins/marketplace.json`.
-- **Hooks:** configured via `hooks/hooks.json` for deterministic lifecycle checks; headless runs enforce hook trust unless `--dangerously-bypass-hook-trust` is passed.
-- **MCP:** configured in `config.toml` under `[mcp_servers.<name>]` or managed with `codex mcp`.
+- **Hooks:** configured via `hooks/hooks.json` for deterministic lifecycle checks; synchronous command and MCP tool hooks (`PreToolUse`) support `onFailure: "block"` (v0.173.0+) to halt tool execution on failure rather than continuing; headless runs enforce hook trust unless `--dangerously-bypass-hook-trust` is passed.
+- **MCP:** configured in `config.toml` under `[mcp_servers.<name>]` or managed with `codex mcp`. Codex CLI shares MCP connections by default (v0.173.0+, with backwards compatibility for older local MCP servers expecting `initialize`), and supports OAuth endpoint autodiscovery from a config server when `config_server.oauth` is omitted.
+- **Fleet / admin controls:** `features.daemon_updates = false` in managed `requirements.toml` disables scheduled and manual daemon updates (v0.173.0+).
 
 ## 7. Testing
 - **Headless single run:**
