@@ -2,6 +2,22 @@
 
 stablehand uses calendar versioning, `YYYY.M.N` (see [contracts/README.md](contracts/README.md#versioning)).
 
+## 2026.12.0
+
+Refreshed all four platform cards and synced copies for December 2026 releases (`Last verified: 2026-12-03`).
+
+- **Google Antigravity (`shared/references/antigravity.md`, #28):**
+  - updated checked versions to App `2.39.0/2.40.0`, IDE `2.9.0`, and CLI `agy` `1.5.21` (`agy conversations list|clean|compact`, `agy acp` session isolation `-32002`, `/diff` mouse support, Windows cross-drive plugin loading and `file:///` permission fixes);
+  - updated CLI model slugs against live `agy models` and the `2026-11-30` rotation (removing `gemini-3.8-flash-*`, `gemini-4-argon-*`, and `gpt-oss-120b-medium`, and noting `customModels` `xhigh`/`max` support).
+- **Claude Code (`shared/references/claude-code.md`, #29):**
+  - refreshed for `2.1.335`: `/claude-api harness-audit`, `REVIEW.md` support in `/code-review` (`v2.1.333`–`v2.1.334`), `Interrupt` hook event, `claude mcp add --web`, `requiredByOrganization` in `claude plugin list --json`, cloud session `.claude/skills` loading, single-value `--allowedTools`/`--tools` (`v2.1.333`), and ~400K auto-compact window (`v2.1.334+`).
+- **OpenAI Codex CLI (`shared/references/codex.md`, #30):**
+  - refreshed for `codex-cli 0.173.0`: `onFailure: "block"` on synchronous `PreToolUse` hooks, default shared MCP connections with `initialize` fallback, OAuth endpoint autodiscovery, and `features.daemon_updates = false` in `requirements.toml`.
+- **OpenCode (`shared/references/opencode.md`, #31):**
+  - refreshed for `v2.4.4`: 10-minute DeepSeek/Gemini HTTP header timeouts and removal of `recommended_api`, `deny`-rule tool visibility and Plan mode compaction fixes, and `event.response` in `session.http.request` plugin hooks.
+- **Coexistence (`shared/references/coexistence.md`):**
+  - updated `Last verified` to `2026-12-03` across all four platforms.
+
 ## 2026.11.2
 
 Added full **OpenAI Codex CLI** platform support with headless evals, refreshed **OpenCode 2.4.2**, **Antigravity App 2.38.0 / CLI 1.5.17**, and **Claude Code 2.1.332**, added macOS CI coverage, and hardened `tools/lint.py` `--json` output.
