@@ -1,6 +1,6 @@
 # Platform card: OpenCode (with DeepSeek)
 
-Last verified: 2026-12-03 (OpenCode v2.4.4). When a detail matters and may be stale, ask the `platform-researcher` agent to re-check it.
+Last verified: 2026-12-11 (OpenCode v2.5.1). When a detail matters and may be stale, ask the `platform-researcher` agent to re-check it.
 
 Primary sources:
 - opencode.ai/docs/{skills, agents, permissions, instructions, commands, providers, cli, plugins, migrate-v1};
@@ -146,7 +146,7 @@ Keep shell patterns exact. A trailing wildcard such as `"git diff*"` or `"git lo
 
 ## 5. Models (DeepSeek)
 - **Connecting:** `/connect` → DeepSeek, or set `DEEPSEEK_API_KEY`. `opencode models` lists the available IDs (no provider argument).
-- **Model IDs** (`opencode models` on v2.3.2, models.dev and api-docs.deepseek.com, 2026-11-22):
+- **Model IDs** (`opencode models` / `models.dev`, checked 2026-12-11):
 
   | ID | Model | Notes |
   |---|---|---|
@@ -198,6 +198,8 @@ Keep shell patterns exact. A trailing wildcard such as `"git diff*"` or `"git lo
 - Subagents silently inherit the invoking primary's model. Set `model` explicitly when a subagent needs a different tier.
 - `external_directory` is allowed by default in V2. Add an `external_directory` `ask` or `deny` rule to restore a prompt or block outside access.
 - v2.4.4 fixed a bug where tools remained visible to the model when a blanket `deny` rule was followed by narrower denies, and fixed Plan mode repeatedly appending reminders after compaction.
+- v2.5.0 pools remote MCP server connections (2026-07-28 protocol) across open directories by default (set `pool: false` on a server to opt out), and tightens `plugin.use` policy to match resolved npm/Git/URL package specs (wildcards no longer match Git or URL sources).
+- v2.5.1 hides MCP Apps `ui://` resources from the model's resource list, surfaces OpenAI structured refusals as content-filter results, and fixes Windows `.cmd`/`.bat` multiline arguments (`cross-spawn 7.1.2`).
 
 ## 9. Hooks (plugins)
 

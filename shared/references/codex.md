@@ -1,11 +1,11 @@
 # Platform card: OpenAI Codex CLI
 
-Last verified: 2026-12-03 (`codex-cli 0.173.0`). When a detail matters and may be stale, ask the `platform-researcher` agent to re-check it.
+Last verified: 2026-12-11 (`codex-cli 0.177.1`; local `codex-cli 0.175.0`). When a detail matters and may be stale, ask the `platform-researcher` agent to re-check it.
 
 Primary sources:
 - developers.openai.com/codex (CLI, `AGENTS.md`, skills, subagents, config, plugins, hooks);
 - github.com/openai/codex;
-- local `codex-cli 0.172.0` (`codex --help`, `codex exec --help`, `codex plugin --help`, `codex features list`).
+- local `codex-cli 0.175.0` (`codex --help`, `codex exec --help`, `codex plugin --help`, `codex features list`).
 
 ## Contents
 1. Instructions
@@ -20,7 +20,7 @@ Primary sources:
 ## 1. Instructions
 - **Project:** `AGENTS.md` and `AGENTS.override.md`. Codex walks from `~/.codex/AGENTS.md` (user global) down through the repository root to the current working directory (`CWD`).
 - **Overrides:** at any directory level, `AGENTS.override.md` takes precedence over a sibling `AGENTS.md`.
-- **Concatenation & budget:** discovered instruction files concatenate from global/root down to `CWD` up to a default 32 KiB cap (configurable via `project_doc_max_bytes` in `config.toml`).
+- **Concatenation & budget:** discovered instruction files concatenate from global/root down to `CWD` up to a default 32 KiB cap (configurable via `project_doc_max_bytes` in `config.toml`), with a 5-minute project instruction loading timeout (v0.177.0+).
 - **No YAML frontmatter:** `AGENTS.md` and `AGENTS.override.md` are plain Markdown; do not add YAML frontmatter.
 
 ## 2. Skills
@@ -79,8 +79,8 @@ Primary sources:
 - **Multiple accounts:** set `CODEX_HOME` (e.g. `~/.codex-2`) for separate logins, or use `--profile` for separate provider configurations under one login.
 
 ## 6. Plugins, hooks, and MCP
-- **Plugins (`codex plugin`):** bundle `skills/`, optional `.mcp.json`, and `hooks/hooks.json` with a `plugin.json` (or `.codex-plugin/plugin.json`) manifest; local/team marketplaces use `.agents/plugins/marketplace.json`.
-- **Hooks:** configured via `hooks/hooks.json` for deterministic lifecycle checks; synchronous command and MCP tool hooks (`PreToolUse`) support `onFailure: "block"` (v0.173.0+) to halt tool execution on failure rather than continuing; headless runs enforce hook trust unless `--dangerously-bypass-hook-trust` is passed.
+- **Plugins (`codex plugin`):** bundle `skills/`, optional `.mcp.json`, and `hooks/hooks.json` with a `plugin.json` (or `.codex-plugin/plugin.json`) manifest; local/team marketplaces use `.agents/plugins/marketplace.json`. Cloud sessions support `/plugins` search and `@` autocomplete for installed ChatGPT plugins (v0.177.0+).
+- **Hooks:** configured via `hooks/hooks.json` for deterministic lifecycle checks; synchronous command and MCP tool hooks (`PreToolUse`) support `onFailure: "block"` (v0.173.0+) to halt tool execution on failure rather than continuing; headless runs enforce hook trust unless `--dangerously-bypass-hook-trust` is passed (v0.177.0 omits hook-controlled shell/patch arguments from model metadata).
 - **MCP:** configured in `config.toml` under `[mcp_servers.<name>]` or managed with `codex mcp`. Codex CLI shares MCP connections by default (v0.173.0+, with backwards compatibility for older local MCP servers expecting `initialize`), and supports OAuth endpoint autodiscovery from a config server when `config_server.oauth` is omitted.
 - **Fleet / admin controls:** `features.daemon_updates = false` in managed `requirements.toml` disables scheduled and manual daemon updates (v0.173.0+).
 
@@ -97,7 +97,7 @@ Primary sources:
   - `--skip-git-repo-check` allows running in scratch directories without `.git`.
   - `--ignore-user-config` skips `$CODEX_HOME/config.toml` for cleaner isolation (auth still comes from `CODEX_HOME`).
   - `--ignore-rules` skips user/project execpolicy `.rules` files.
-- **Code review subcommand:** `codex exec review` runs a non-interactive code review.
+- **Code review & Cloud tasks:** `codex exec review` runs a non-interactive code review; `codex exec --cloud` and `codex resume --cloud` run and resume Codex Cloud tasks non-interactively (v0.174.0–v0.175.0). `/diff` shows staged, unstaged, and untracked changes across the entire worktree (v0.175.0+).
 - **Diagnostics:** `codex doctor` verifies local installation, config, auth, and runtime health.
 
 ## 8. Gotchas

@@ -1,6 +1,6 @@
 # Sources and credits
 
-stablehand's text is original. The ideas below come from public work, credited here with links. Platform facts were checked against the official sources on 2026-10-21; Claude Code was re-verified on 2026-11-25 (v2.1.332), Antigravity on 2026-11-21 and OpenCode on 2026-11-22 (v2.3.2).
+stablehand's text is original. The ideas below come from public work, credited here with links. Platform facts were last verified on 2026-12-11 (Claude Code 2.1.345, Antigravity App 2.39.0 / IDE 2.10.0 / CLI 1.5.27, OpenCode 2.5.1, Codex CLI 0.177.1).
 
 ## Platform documentation (facts)
 - Claude Code: https://code.claude.com/docs/en/skills, /sub-agents, /memory, /hooks, /mcp, /settings-reference, /model-config, /agent-teams, /plugins/manifest-reference, /plugins/marketplace-reference, /plugin-evals; changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -8,7 +8,8 @@ stablehand's text is original. The ideas below come from public work, credited h
 - Agent Skills open standard: https://agentskills.io/specification
 - AGENTS.md: https://agents.md
 - Antigravity: https://antigravity.google/docs (customization-discovery, skills, rules, subagents, plugins, build-plugins, hooks, mcp, models, permissions, sandbox, dynamic-workflows, slash-commands, cli/headless, cli/reference, cli/commands/agents, migration/workflows-to-skills, changelog); schema: https://antigravity.google/schemas/v1/plugin.json; CLI changelog: https://github.com/google-antigravity/antigravity-cli
-- OpenCode: https://opencode.ai/docs (skills, agents, permissions, instructions, commands, providers, cli, plugins, migrate-v1)
+- OpenCode: https://opencode.ai/docs (skills, agents, permissions, instructions, commands, providers, cli, plugins, migrate-v1); releases: https://github.com/anomalyco/opencode/releases
+- OpenAI Codex CLI: https://developers.openai.com/codex (CLI, `AGENTS.md`, skills, subagents, config, plugins, hooks); repository: https://github.com/openai/codex
 - DeepSeek API: https://api-docs.deepseek.com (models, Anthropic API compatibility, Claude Code integration); model IDs via https://models.dev
 
 ## Ideas and techniques (credited, not copied)

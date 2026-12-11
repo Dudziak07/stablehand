@@ -2,6 +2,22 @@
 
 stablehand uses calendar versioning, `YYYY.M.N` (see [contracts/README.md](contracts/README.md#versioning)).
 
+## 2026.12.1
+
+Refreshed all four platform cards, coexistence table, sources, and synced copies for mid-December 2026 releases (`Last verified: 2026-12-11`).
+
+- **Google Antigravity (`shared/references/antigravity.md`):**
+  - updated checked versions to App `2.39.0`, IDE `2.10.0`, and local CLI `agy` `1.5.27` (`agy login` / `agy logout` with `--status`, OSC 9;4 via `AGY_CLI_OSC94`, Windows CRLF edit fix & `PYTHONUTF8=1`, workflow/file-read security hardening);
+  - documented App `2.39.0` local conversation forking, personal Gemini API keys, consolidated `Request Review` permission preset, Agent Plugins 1.1.0 (`hooks.json` & MCP server definitions), OpenTelemetry export, and IDE `2.10.0` Download Logs for Support / `Ctrl+Enter` send option.
+- **Claude Code (`shared/references/claude-code.md`):**
+  - refreshed for `2.1.345` (`2.1.336`–`2.1.345`): Enterprise Admin Console hooks/status line (`allowedAdminConsoleOrgUUIDs`), `lockedEffortLevel`, `permissions.webFetchAllowRulesSkipAsk`, `sandbox.allowManagedExcludedCommandsOnly`, `mv` confirmation in accept-edits mode, `model` and `context_window.context_window_size` in hook payloads, `async` hook exit code 2 feedback, searchable `/model`, and `/config` auto-compact window row.
+- **OpenAI Codex CLI (`shared/references/codex.md`):**
+  - refreshed for `codex-cli 0.177.1` (local `0.175.0`): `codex exec --cloud` / `codex resume --cloud`, `/plugins` search and `@` autocomplete in Cloud, 5-minute project instruction loading timeout, full-worktree `/diff`, and omission of hook-controlled shell/patch arguments from model metadata.
+- **OpenCode (`shared/references/opencode.md`):**
+  - refreshed for `v2.5.1`: cross-directory remote MCP server connection pooling (`pool: false` opt-out), stricter `plugin.use` policy for Git/URL/npm specs, MCP Apps `ui://` resource filtering, OpenAI structured refusal handling, and Windows `.cmd`/`.bat` multiline argument fix.
+- **Coexistence & Sources (`shared/references/coexistence.md`, `docs/sources.md`):**
+  - updated `Last verified` to `2026-12-11` across all four platforms and added Codex official links to `docs/sources.md`.
+
 ## 2026.12.0
 
 Refreshed all four platform cards and synced copies for December 2026 releases (`Last verified: 2026-12-03`).
