@@ -232,7 +232,7 @@ def wire_workspace(platform: str, args: argparse.Namespace) -> int:
     hint = {
         "claude-code": "Open this folder in Claude Code and accept the trust prompt; the skills appear as /stablehand:<skill>\n(already open? run /reload-plugins).",
         "antigravity": "Open this folder in Antigravity; the skills appear as /stablehand:<skill>. Check with: agy plugin validate .agents/plugins/stablehand (/skills does not list plugin skills).",
-        "opencode": "Open this folder in OpenCode; check with: opencode agent list",
+        "opencode": "Open this folder in OpenCode; check loaded agents in the TUI.",
         "codex": "Open this folder in Codex (`codex` or `codex.cmd` on Windows); invoke skills with $<skill>.",
     }[platform]
     print(hint)
@@ -286,7 +286,7 @@ def install_opencode(args: argparse.Namespace) -> int:
         for agent in sorted(agents.glob("*.md")):
             installer.place_file(agent, target_root / "agents" / agent.name)
     status = installer.finish("opencode")
-    print("\nRestart OpenCode, then check: opencode agent list")
+    print("\nRestart OpenCode, then check loaded agents in the TUI.")
     opencode_link_hint(args)
     return status
 

@@ -5,7 +5,7 @@
 """stablehand lint: static checks for agent artifacts.
 
 Checks skills (SKILL.md folders), agents/subagents, rules and instruction files
-against the formats accepted by Claude Code, Antigravity and OpenCode, and finds
+against the formats accepted by Claude Code, Antigravity, OpenCode and Codex, and finds
 cross-platform collisions in a project.
 
 Usage:
@@ -103,6 +103,7 @@ AG_AGENT_KEYS = {
     "excludeDefaultComponents", "hooks",
 }
 AG_TOOLS_DOCUMENTED = {
+    "read_file", "write_file", "edit_file", "list_resources", "read_resource",
     "view_file", "replace_file_content", "multi_replace_file_content", "write_to_file",
     "list_dir", "find_by_name", "grep_search", "run_command", "manage_task", "schedule",
     "list_permissions", "ask_permission", "invoke_subagent", "define_subagent",
@@ -112,10 +113,9 @@ AG_TOOLS_DOCUMENTED = {
 AG_TOOLS_OBSERVED = {
     "view_file_outline", "view_code_item", "codebase_search", "command_status",
     "send_command_input", "read_terminal", "browser_subagent", "task_boundary",
-    "notify_user", "read_resource", "list_resources", "search_marketplace",
-    "list_plugin_accounts", "notebook_edit", "notebook_execution", "sed_file",
+    "notify_user", "search_marketplace", "list_plugin_accounts",
+    "notebook_edit", "notebook_execution", "sed_file",
 }
-AG_TOOL_ALIASES = {"read_file": "view_file", "edit_file": "replace_file_content", "write_file": "write_to_file"}
 AG_MODELS = {"inherit", "flash_lite", "flash", "pro"}
 AG_EXEC_POLICIES = {"off", "auto", "eager", "sandbox"}
 AG_AGENT_BOOLS = ("mainAgent", "subagent", "hidden", "inheritMcp", "inheritCustomizations", "excludeDefaultComponents")
@@ -569,14 +569,16 @@ def lint_antigravity_agent(add: Scoped, path: Path, fm: dict, doc: Doc) -> None:
             for tool in fm["tools"]:
                 if not isinstance(tool, str):
                     add("error", "A031", f"tools entry {tool!r} must be a tool name")
-                elif tool in AG_TOOL_ALIASES:
-                    add("error", "A031", f"unknown tool '{tool}' (model-facing alias; use canonical '{AG_TOOL_ALIASES[tool]}' in agent frontmatter — an unknown name can hang the subagent)")
                 elif tool in AG_TOOLS_OBSERVED:
                     add("info", "A032", f"tool '{tool}' is observed in the product but not documented; verify it")
                 elif tool not in AG_TOOLS_DOCUMENTED:
                     add("error", "A031", f"unknown tool '{tool}' (an unknown tool name can hang the subagent)")
-    if "model" in fm and not one_of(fm["model"], AG_MODELS):
-        add("error", "A033", f"model must be one of {sorted(AG_MODELS)}")
+    if "model" in fm:
+        model = fm["model"]
+        if isinstance(model, str) and model.startswith("gemini-"):
+            add("info", "A033", "pins a Gemini model slug (CLI 1.6.2+, personal accounts); prefer a tier alias ('inherit', 'flash_lite', 'flash', 'pro') for portability")
+        elif not one_of(model, AG_MODELS):
+            add("error", "A033", f"model must be one of {sorted(AG_MODELS)} (or a gemini-* slug on CLI 1.6.2+)")
     if "commandExecutionPolicy" in fm and not one_of(fm["commandExecutionPolicy"], AG_EXEC_POLICIES):
         add("error", "A034", f"commandExecutionPolicy must be one of {sorted(AG_EXEC_POLICIES)}")
     for key in AG_AGENT_BOOLS:
