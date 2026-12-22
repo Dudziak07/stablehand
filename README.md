@@ -93,7 +93,7 @@ On every platform the negative control passes: no stablehand skill fires on an u
 
 ## What's inside
 
-**Skills** (invoke them directly with `/stablehand:<skill>` in Claude Code and Antigravity, or `/<skill>` in OpenCode, or just describe what you need):
+**Skills** (invoke them directly with `/stablehand:<skill>` in Claude Code and Antigravity, `/<skill>` in OpenCode, or `$<skill>` in Codex, or just describe what you need):
 
 | Skill | What it does |
 |---|---|
@@ -175,7 +175,7 @@ The linter is also bundled with the `validating-artifacts` skill, so the agents 
 contracts/          what each stablehand skill/agent must do (platform-neutral)
 evals/              shared scenarios + trigger sets that prove it
 shared/references/  decision guide, writing guide, coexistence matrix, eval protocol, platform cards
-platforms/<p>/      the implementation for platform p (Claude plugin, Antigravity plugin, OpenCode files)
+platforms/<p>/      the implementation for platform p (Claude plugin, Antigravity plugin, OpenCode files, Codex files)
 tools/              lint.py · sync.py · install.py (+ tests)
 docs/               architecture, adding a platform, sources
 ```

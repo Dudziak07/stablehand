@@ -36,8 +36,9 @@ Inside a session, the same commands work as `/plugin marketplace add …` and `/
 | "Create a reviewer agent", `/stablehand:authoring-agents` | Justify → contract → agent file → benchmarks |
 | "Trim our CLAUDE.md", `/stablehand:writing-project-instructions` | Minimal, verified instructions |
 | "Port this agent to OpenCode", `/stablehand:porting-artifacts` | Platform-to-platform port + PORT-NOTES |
+| "Upgrade our old skills", `/stablehand:upgrading-artifacts` | Audits and upgrades existing artifacts against current platform cards and model guidance |
 | "Test this skill", `/stablehand:evaluating-artifacts` | Baseline vs with-artifact runs, results file |
-| "Lint this agent", `/stablehand:validating-artifacts` | Bundled linter, all three platforms |
+| "Lint this agent", `/stablehand:validating-artifacts` | Bundled linter, all four platforms |
 
 The skills delegate to three agents: `stablehand:artifact-reviewer` (read-only review), `stablehand:scenario-runner` (isolated eval runs) and `stablehand:platform-researcher` (re-verifies platform formats on the web).
 
@@ -47,7 +48,7 @@ Requirements: [uv](https://docs.astral.sh/uv/) for the bundled linter (`uv run` 
 
 ```
 .claude-plugin/plugin.json
-skills/<7 skills>/SKILL.md
+skills/<8 skills>/SKILL.md
 skills/validating-artifacts/scripts/lint.py   generated from tools/lint.py
 agents/<3 agents>.md
 references/*.md                               generated from shared/references/
