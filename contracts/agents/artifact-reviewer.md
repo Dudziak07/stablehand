@@ -1,7 +1,7 @@
 ---
 id: artifact-reviewer
 kind: agent
-version: 2026.10.0
+version: 2026.12.2
 references: [writing-for-agents.md, decision-guide.md, "@platform"]
 ---
 # artifact-reviewer

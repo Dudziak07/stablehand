@@ -1,6 +1,6 @@
 # Platform card: OpenCode (with DeepSeek)
 
-Last verified: 2026-12-22 (OpenCode v2.6.7; local v2.5.1). When a detail matters and may be stale, ask the `platform-researcher` agent to re-check it.
+Last verified: 2026-12-22 (OpenCode v2.6.7 releases; local v2.6.6). When a detail matters and may be stale, ask the `platform-researcher` agent to re-check it.
 
 Primary sources:
 - opencode.ai/docs/{skills, agents, permissions, instructions, commands, providers, cli, plugins, migrate-v1};

@@ -1,7 +1,7 @@
 ---
 id: writing-project-instructions
 kind: skill
-version: 2026.11.1
+version: 2026.12.2
 references: [targets.md, coexistence.md, writing-for-agents.md, "@all-platforms"]
 ---
 # writing-project-instructions

@@ -1,7 +1,7 @@
 ---
 id: porting-artifacts
 kind: skill
-version: 2026.10.0
+version: 2026.12.2
 references: [targets.md, coexistence.md, writing-for-agents.md, "@all-platforms"]
 ---
 # porting-artifacts

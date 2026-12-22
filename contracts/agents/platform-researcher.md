@@ -1,7 +1,7 @@
 ---
 id: platform-researcher
 kind: agent
-version: 2026.10.0
+version: 2026.12.2
 references: ["@all-platforms"]
 ---
 # platform-researcher

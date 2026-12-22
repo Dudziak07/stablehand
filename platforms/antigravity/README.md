@@ -1,6 +1,6 @@
 # stablehand for Antigravity
 
-**Status: [✅ implemented (evals: 3 runs)](evals/RESULTS.md).** Implements contracts 2026.11.1; see `shared/references/antigravity.md` for the latest verified platform versions (originally evaluated 2026-10-23 on `agy` 1.4.5 with Gemini 3.8 Flash). See [PORT-NOTES.md](PORT-NOTES.md) for mapping decisions and [evals/RESULTS.md](evals/RESULTS.md) for evaluation runs.
+**Status: [✅ implemented (evals: 3 runs)](evals/RESULTS.md).** Implements contracts 2026.12.2; see `shared/references/antigravity.md` for the latest verified platform versions (originally evaluated 2026-10-23 on `agy` 1.4.5 with Gemini 3.8 Flash). See [PORT-NOTES.md](PORT-NOTES.md) for mapping decisions and [evals/RESULTS.md](evals/RESULTS.md) for evaluation runs.
 
 ## Use it from the stablehand repo
 

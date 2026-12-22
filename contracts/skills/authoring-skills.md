@@ -1,7 +1,7 @@
 ---
 id: authoring-skills
 kind: skill
-version: 2026.11.1
+version: 2026.12.2
 references: [targets.md, writing-for-agents.md, eval-protocol.md, decision-guide.md, coexistence.md, "@all-platforms"]
 ---
 # authoring-skills
