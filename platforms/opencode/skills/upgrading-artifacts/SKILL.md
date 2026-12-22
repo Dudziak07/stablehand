@@ -18,7 +18,7 @@ Reference material (in this skill's folder):
 
 ## Process
 
-0. **Target.** Establish the target repository and platform (`references/targets.md`). If the target is outside the workspace, approve the `external_directory` prompt. Confirm in one line:
+0. **Target.** Establish the target repository and platform (`references/targets.md`). If OpenCode prompts for `external_directory` access to a target outside the workspace, approve it. Confirm in one line:
    `Target: <path> · Platform: <platform> · Upgrading: <scope>`
 
 1. **Inventory & manifest (read-only).**

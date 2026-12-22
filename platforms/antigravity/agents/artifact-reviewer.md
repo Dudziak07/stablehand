@@ -1,5 +1,5 @@
 ---
-name: artifact-reviewer
+name: "artifact-reviewer"
 description: "Independent, read-only reviewer of one agent artifact (skill folder, subagent file, AGENTS.md/GEMINI.md or rule). Given the artifact path, brief or contract, target platform, and reference cards, it returns a verdict and prioritized findings. Delegate to this agent after drafting or updating an artifact, before user hand-off."
 tools:
   - view_file

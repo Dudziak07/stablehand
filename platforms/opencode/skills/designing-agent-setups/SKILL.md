@@ -1,5 +1,5 @@
 ---
-name: designing-agent-setups
+name: "designing-agent-setups"
 description: "Designs the agent setup of a repository (this one, or another repo you name) for OpenCode: which instructions, skills, subagents and hooks it needs. Use when asked to set up, plan, audit or overhaul agents/skills for a repo, or when someone asks for role agents such as a developer, tester or orchestrator. Then it builds them one by one with the other stablehand skills. Not for editing one named skill or agent."
 metadata:
   opencode/slash: "true"
@@ -10,7 +10,7 @@ Turn "make the agent work better on repo X" into a small, justified set of artif
 Reference material (read when a step says so):
 - `references/targets.md`: the target repo, access to it, and platforms other than OpenCode.
 - `references/decision-guide.md`: which primitive fits each need, the five reasons for a subagent, anti-patterns.
-- `references/coexistence.md`: placement when Claude Code or Antigravity also open the repo.
+- `references/coexistence.md`: placement when Claude Code, Antigravity or Codex also open the repo.
 - `references/writing-for-agents.md`: writing guide and DeepSeek calibration.
 - `references/opencode.md`: OpenCode fields, paths and limits. When the target platform is Claude Code, Antigravity or Codex, read `references/claude-code.md`, `references/antigravity.md` or `references/codex.md` instead.
 
@@ -25,14 +25,14 @@ You build a team of role agents (developer, tester, architect, orchestrator) bec
 1. **Establish the target** (details in `references/targets.md`).
    - Target repo: take the path from the request. If none was given, ask for it. Use the current directory only if it is not the stablehand repo (stablehand has top-level `contracts/` and `platforms/`). **Never write artifacts into stablehand.**
    - Confirm the root: run `git -C "<target>" rev-parse --show-toplevel` and read the target's `README.md`.
-   - Access: if the target is outside the workspace, OpenCode asks you to approve `external_directory` access. Approve when prompted.
+   - Access: if OpenCode prompts for `external_directory` access to a target outside the workspace, approve it.
    - Commands: for `opencode run`, run it from "<target-or-scratch>" (it has no `--dir` flag). For every other command that runs the target's code, use `cd "<target>" && <command>`; do not pass `--project "<target>"` to `uv run` from the stablehand folder.
-   - Platform(s): OpenCode unless the user names Claude Code or Antigravity.
+   - Platform(s): OpenCode unless the user names Claude Code, Antigravity or Codex.
    - Confirm in one line: `Target: <path> · Platform: <platform> · Building: <what>`. Then continue.
 
 2. **Inventory the target (read-only).**
    - Stack and commands: package manifests, scripts, Makefile or justfile, CI workflows.
-   - Existing customization: `AGENTS.md`, `CLAUDE.md`, `.opencode/{skills,agents}`, `.claude/{skills,agents,rules}`, `.agents/` if present.
+   - Existing customization: `AGENTS.md`, `AGENTS.override.md`, `CLAUDE.md`, `.opencode/{skills,agents}`, `.claude/{skills,agents,rules}`, `.agents/`, `.codex/` if present.
    - Validator in project mode: call the skill tool with id `validating-artifacts`, and tell it to run `--project <target>`.
    - For a large codebase, delegate the sweep to the built-in `explore` agent with the subagent tool.
 

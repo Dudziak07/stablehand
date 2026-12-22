@@ -1,5 +1,5 @@
 ---
-name: scenario-runner
+name: "scenario-runner"
 description: "Executes one eval scenario in isolation as an ordinary agent and reports verbatim what occurred without grading. Mode is baseline (ignores named artifact) or with-artifact (reads and follows artifact). Working directory is a scratch copy or worktree. Delegate to this agent for baseline and re-test runs."
 tools:
   - view_file

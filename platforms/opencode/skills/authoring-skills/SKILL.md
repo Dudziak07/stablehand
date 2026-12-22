@@ -1,6 +1,6 @@
 ---
-name: authoring-skills
-description: "Creates or improves one skill for a user's project repository and platform (OpenCode by default; Claude Code or Antigravity on request), then proves with evals that it changes the agent's behavior. Use when someone needs a skill for a repo, asks to write, scaffold, refactor or fix triggering of a project skill, or wants this conversation turned into a skill. Not for subagents, AGENTS.md/CLAUDE.md, or porting."
+name: "authoring-skills"
+description: "Creates or improves one skill for a user's project repository and platform (OpenCode by default; Claude Code, Antigravity or Codex on request), then proves with evals that it changes the agent's behavior. Use when someone needs a skill for a repo, asks to write, scaffold, refactor or fix triggering of a project skill, or wants this conversation turned into a skill. Not for subagents, AGENTS.md/CLAUDE.md, or porting."
 metadata:
   opencode/slash: "true"
 ---
@@ -25,10 +25,10 @@ You write the skill before watching the agent fail. Warning signs:
 
 0. **Target** (details in `references/targets.md`).
    - Target repo: take it from the request. If it is missing, ask. Use the current directory only if it is not the stablehand repo (stablehand has top-level `contracts/` and `platforms/`). **Never write the skill into stablehand.**
-   - Access: if the target is outside the workspace, approve the `external_directory` prompt.
+   - Access: if OpenCode prompts for `external_directory` access to a target outside the workspace, approve it.
    - Commands: for `opencode run`, run it from "<target-or-scratch>" (it has no `--dir` flag). For every other command that runs the target's code (tests, build, scripts), use `cd "<target>" && <command>`; do not pass `--project "<target>"` to `uv run` from the stablehand folder.
    - Confirm in one line: `Target: <path> · Platform: <platform> · Building: <what>`.
-   - Target platform: OpenCode by default. For **Claude Code or Antigravity**:
+   - Target platform: OpenCode by default. For **Claude Code, Antigravity or Codex**:
      - draft from that platform's card;
      - put the skill in that platform's folder (respect `references/coexistence.md`);
      - validate with `--platform <target>`;
@@ -44,7 +44,7 @@ You write the skill before watching the agent fail. Warning signs:
      - side effects (deploy, migrate, publish, post): add `metadata.opencode/autoinvoke: "false"` so it runs only when called;
      - background knowledge the user never calls: omit `metadata.opencode/slash` so it is not exposed as `/name`, and say in the description that it applies automatically.
    - Scope: project `<target>/.opencode/skills/<name>/` (shared through git) or user `~/.config/opencode/skills/<name>/`.
-   - Overlap: list `<target>/.opencode/skills/`, `<target>/.claude/skills/`, `<target>/.agents/skills/`, `~/.config/opencode/skills/`, `~/.claude/skills/` and `~/.agents/skills/`. OpenCode loads all of them, and skill names must be unique across all of them. If an existing skill covers the job, improve it instead.
+   - Overlap: list `<target>/.opencode/skills/`, `<target>/.claude/skills/`, `<target>/.agents/skills/`, `~/.config/opencode/skills/`, `~/.claude/skills/` and `~/.agents/skills/`. OpenCode loads all of them, and duplicate skill IDs override earlier sources (later source wins), so avoid unintentional clashes. If an existing skill covers the job, improve it instead.
    - Turning the conversation into a skill: keep the steps that worked and the user's corrections; drop the dead ends.
 
 2. **Baseline (RED).**
@@ -89,7 +89,7 @@ You write the skill before watching the agent fail. Warning signs:
 
 6. **Independent review.** Use the subagent tool with the agent `artifact-reviewer`. Pass:
    - the skill folder path and the brief;
-   - the absolute paths of the **target** platform's card (`references/opencode.md`, `references/claude-code.md` or `references/antigravity.md` in this skill's folder) and of `references/writing-for-agents.md`;
+   - the absolute paths of the **target** platform's card (`references/opencode.md`, `references/claude-code.md`, `references/antigravity.md` or `references/codex.md` in this skill's folder) and of `references/writing-for-agents.md`;
    - the results file.
 
    Fix blocking findings. Tell the user about any you disagree with. After fixing, run the reviewer once more on the fixed artifact and record its final verdict in the results file.

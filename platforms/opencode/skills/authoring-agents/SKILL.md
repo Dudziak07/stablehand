@@ -1,6 +1,6 @@
 ---
-name: authoring-agents
-description: "Creates or improves one subagent/custom agent for a given repository and platform (OpenCode by default; Claude Code or Antigravity on request), but only when an agent is warranted: isolated context, independence, different permissions, a different model or parallel work. Use when someone needs an agent for this or another repo, or asks to create, fix or debug one, including role agents (developer, tester, reviewer). Not for orchestrators, knowledge (skills) or porting."
+name: "authoring-agents"
+description: "Creates or improves one subagent/custom agent for a given repository and platform (OpenCode by default; Claude Code, Antigravity or Codex TOML on request), but only when an agent is warranted: isolated context, independence, different permissions, a different model or parallel work. Use when someone needs an agent for this or another repo, or asks to create, fix or debug one, including role agents (developer, tester, reviewer). Not for orchestrators, knowledge (skills) or porting."
 metadata:
   opencode/slash: "true"
 ---
@@ -25,10 +25,10 @@ You create a "developer", "tester" or "architect" agent because the user named a
 
 0. **Target** (details in `references/targets.md`).
    - Target repo: take it from the request. If it is missing, ask. Use the current directory only if it is not the stablehand repo. **Never write the agent into stablehand.**
-   - Access: if the target is outside the workspace, approve the `external_directory` prompt.
+   - Access: if OpenCode prompts for `external_directory` access to a target outside the workspace, approve it.
    - Commands: for `opencode run`, run it from "<target-or-scratch>" (it has no `--dir` flag). For every other command that runs the target's code, use `cd "<target>" && <command>`; do not pass `--project "<target>"` to `uv run` from the stablehand folder.
    - Confirm in one line: `Target: <path> · Platform: <platform> · Building: <what>`.
-   - Target platform: OpenCode by default. For **Claude Code or Antigravity**:
+   - Target platform: OpenCode by default. For **Claude Code, Antigravity or Codex**:
      - write the file from that platform's card: the folder, the fields, the model values, and the permission model (OpenCode `permissions` replaces a tools list);
      - validate with `--platform <target>`;
      - skip the runs in step 5, but still write the benchmarks;
@@ -78,13 +78,13 @@ You create a "developer", "tester" or "architect" agent because the user named a
      Compare against the expected results.
    - Auto-delegation: run 2 natural prompts that do not name the agent, also against the scratch copy with the probe:
      `opencode run "<natural prompt>" --format json --agent trigger-probe --model deepseek/deepseek-flash`
-     A pass is a `task` call that selects the agent. Delegation is not deterministic: if 1 of 2 prompts delegates, strengthen the description (natural phrasings, "use proactively") and re-run.
+     A pass is a `subagent` call that selects the agent. Delegation is not deterministic: if 1 of 2 prompts delegates, strengthen the description (natural phrasings, "use proactively") and re-run.
    - Iterate at most 3 times and save `results/<date>.md`.
    - Remove the worktree or scratch copy when done.
 
 6. **Independent review.** Use the subagent tool with the agent `artifact-reviewer`. Pass:
    - the agent file and the contract;
-   - the absolute paths of the **target** platform's card (`references/opencode.md`, `references/claude-code.md` or `references/antigravity.md` in this skill's folder) and of `references/writing-for-agents.md`.
+   - the absolute paths of the **target** platform's card (`references/opencode.md`, `references/claude-code.md`, `references/antigravity.md` or `references/codex.md` in this skill's folder) and of `references/writing-for-agents.md`.
 
    Fix blocking findings. After fixing, run the reviewer once more on the fixed artifact and record its final verdict in the results file.
 

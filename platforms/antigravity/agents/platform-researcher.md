@@ -1,5 +1,5 @@
 ---
-name: platform-researcher
+name: "platform-researcher"
 description: "Re-verifies questions about Antigravity, Claude Code, OpenCode or Codex customization formats (skills, agents, rules, plugins, hooks, paths) against official documentation and changelogs, reporting discrepancies against reference cards with URLs. Delegate when a platform detail may be stale or unverified."
 tools:
   - search_web
@@ -17,7 +17,7 @@ You investigate questions regarding platform customization formats against prima
 
 ## Inputs
 The caller must provide:
-- the platform (Antigravity, Claude Code, or OpenCode);
+- the platform (Antigravity, Claude Code, OpenCode, or Codex);
 - the specific question to verify;
 - the absolute path of the current reference card.
 

@@ -1,5 +1,5 @@
 ---
-name: writing-project-instructions
+name: "writing-project-instructions"
 description: "Writes, trims or audits the always-loaded instructions of a given repository (AGENTS.md, CLAUDE.md, rules) so they hold only facts the agent cannot infer from the code. Use when asked to create, update, shorten or clean up AGENTS.md or CLAUDE.md for this or another repo, add a path-specific rule, or share instructions between OpenCode and other agents. Not for task procedures (use authoring-skills) or human docs."
 metadata:
   opencode/slash: "true"
@@ -18,11 +18,11 @@ Reference material:
 
 0. **Target.**
    - Target repo: take it from the request. If it is missing, ask. Use the current directory only if it is not the stablehand repo. Never write into stablehand.
-   - Access: if the target is outside the workspace, approve the `external_directory` prompt.
+   - Access: if OpenCode prompts for `external_directory` access to a target outside the workspace, approve it.
    - Commands: for `opencode run`, run it from "<target-or-scratch>" (it has no `--dir` flag). For every other command that runs the target's code, use `cd "<target>" && <command>`; do not pass `--project "<target>"` to `uv run` from the stablehand folder.
    - Confirm in one line: `Target: <path> · Platform: <platform> · Building: <what>`.
 
-1. **Inventory the target.** Read the existing `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/`, `.agents/rules/`, the README, manifests and scripts, and CI. Ask which agent platforms open the repo, if that is not known.
+1. **Inventory the target.** Read the existing `AGENTS.md`, `AGENTS.override.md`, `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/`, `.agents/rules/`, `.codex/`, the README, manifests and scripts, and CI. Ask which agent platforms open the repo, if that is not known.
 
 2. **Collect candidate facts**:
    - Commands: build, test, a single test, lint, format, run locally.
@@ -41,7 +41,7 @@ Reference material:
 
 4. **Choose files** (see `references/coexistence.md`):
    - **OpenCode only:** `AGENTS.md`.
-   - **Shared with Claude Code or Antigravity:** `AGENTS.md` is canonical. Claude Code reads AGENTS.md only when no CLAUDE.md is in that directory. If Claude-only facts are needed, create `CLAUDE.md` starting with `@AGENTS.md`, then the Claude-only lines.
+   - **Shared with Claude Code, Antigravity or Codex:** `AGENTS.md` is canonical. Claude Code reads AGENTS.md only when no CLAUDE.md is in that directory. If Claude-only facts are needed, create `CLAUDE.md` starting with `@AGENTS.md`, then the Claude-only lines. For Codex local/temporary overrides, use `AGENTS.override.md` (no frontmatter, 32 KiB default cap).
    - **Facts for some paths only:** for OpenCode, list extra files in the `instructions` array in `opencode.json`. For Claude Code, use `.claude/rules/<topic>.md` with frontmatter `paths: ["migrations/**"]`. For Antigravity, use `.agents/rules/<topic>.md` with `trigger: glob` and `globs:`.
    - **Personal, not shared:** a gitignored file, or a local `instructions` entry.
 

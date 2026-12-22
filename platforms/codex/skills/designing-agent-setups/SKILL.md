@@ -12,6 +12,12 @@ Reference material (read when a step says so):
 - `references/writing-for-agents.md`: concise instruction and skill style.
 - `references/codex.md`, `references/claude-code.md`, `references/antigravity.md`, `references/opencode.md`: platform cards.
 
+## Anti-pattern: the org chart
+You build a team of role agents (developer, tester, architect, orchestrator) because it mirrors a human team. Warning signs:
+- a proposed agent has no reason from the decision guide;
+- the orchestrator is a subagent;
+- the same conventions appear in several agent prompts.
+
 ## Process
 
 1. **Establish the target** (`references/targets.md`).
@@ -27,9 +33,15 @@ Reference material (read when a step says so):
 3. **Interview.** Ask one question at a time with a recommended answer until you know the 3-5 repeated workflows, concrete recent failures, solo vs team scope, and other platforms used. In headless mode, state assumptions instead.
 4. **Decide** (`references/decision-guide.md`). Every proposed subagent must name one of the five reasons; drop persona agents with no reason. Prefer built-in `explorer` / `worker` over custom duplicates. Orchestration belongs in a skill, never a subagent.
 5. **Blueprint & approval.** Present a table (`Artifact | Type | Path | Platform | When used | Justification | Eval idea`) ordered `instructions -> skills -> agents -> hooks`, following `references/coexistence.md`. **Create no files until the user approves.**
-6. **Build one row at a time** by invoking the matching skill (`$writing-project-instructions`, `$authoring-skills`, `$authoring-agents`) or writing `hooks/hooks.json` for hooks.
+6. **Build one row at a time** by invoking the matching skill (`$writing-project-instructions`, `$authoring-skills`, `$authoring-agents`) or writing `hooks/hooks.json` for hooks (`onFailure: "block"` on synchronous `PreToolUse` safety gates, `v0.173.0+`).
 7. **Validate.** Invoke `$validating-artifacts` again with `--project "<target>"` and fix all errors.
 8. **Report.** List created paths, how to invoke each artifact (`$<skill>`, agent name, etc.), what was skipped and why, and follow-ups.
+
+## Typical result for an application repository
+Adapt names to the project and drop rows the baseline already handles:
+- **Skills:** `planning-changes`, `implementing-changes` (project-specific conventions only), `writing-tests`, `reviewing-changes`, `updating-docs`, `shipping-changes` (orchestration skill, main thread).
+- **Agents:** `change-reviewer` (`sandbox_mode = "read-only"`, independent, optionally a different reasoning tier); optionally `task-implementer` for fresh context per task.
+- **Exploration:** built-in `explorer` subagent.
 
 ## Done when
 - [ ] Target repo and platform confirmed; nothing written into `stablehand`

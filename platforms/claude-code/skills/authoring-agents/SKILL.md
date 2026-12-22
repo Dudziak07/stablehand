@@ -1,6 +1,6 @@
 ---
-name: authoring-agents
-description: "Creates or improves one subagent/custom agent for a given repository and platform (Claude Code by default; Antigravity or OpenCode on request), but only when an agent is warranted: isolated context, independence, different permissions, a different model or parallel work. Use when someone needs an agent for this or another repo, or asks to create, fix or debug one, including role agents (developer, tester, reviewer). Not for orchestrators, knowledge (skills) or porting."
+name: "authoring-agents"
+description: "Creates or improves one subagent/custom agent for a given repository and platform (Claude Code by default; Antigravity, OpenCode or Codex TOML on request), but only when an agent is warranted: isolated context, independence, different permissions, a different model or parallel work. Use when someone needs an agent for this or another repo, or asks to create, fix or debug one, including role agents (developer, tester, reviewer). Not for orchestrators, knowledge (skills) or porting."
 argument-hint: "[target repo path] [what the agent should do]"
 ---
 
@@ -9,7 +9,7 @@ A subagent is a separate worker with its own context, tools and model. Build one
 Reference material:
 - `${CLAUDE_PLUGIN_ROOT}/references/targets.md`: the target repo, access to it, and target platforms other than Claude Code.
 - `${CLAUDE_PLUGIN_ROOT}/references/decision-guide.md`: the five reasons and the anti-patterns.
-- `${CLAUDE_PLUGIN_ROOT}/references/claude-code.md`, sections 3–4: fields, tools, model tiers, delegation. For other target platforms, read `antigravity.md` (section 4–5) or `opencode.md` (sections 3–5) in the same folder instead.
+- `${CLAUDE_PLUGIN_ROOT}/references/claude-code.md`, sections 3–4: fields, tools, model tiers, delegation. For other target platforms, read `antigravity.md` (sections 4–5), `opencode.md` (sections 3–5), or `codex.md` (section 3) in the same folder instead.
 - `${CLAUDE_PLUGIN_ROOT}/references/writing-for-agents.md`: the "Agent prompts" section.
 - `${CLAUDE_PLUGIN_ROOT}/references/eval-protocol.md`: benchmark format and the decision rule.
 
@@ -24,8 +24,8 @@ You create a "developer", "tester" or "architect" agent because the user named a
 0. **Target** (details in `targets.md`).
    - **Target repo.** Take it from the request or `$ARGUMENTS`; ask if it is missing. Use the current directory only if it is not the stablehand repo. **Never write the agent into stablehand.**
    - **Access.** If the target is outside the working directory, ask the user to run `/add-dir <path>` first.
-   - **Target platform.** Claude Code by default. For **Antigravity or OpenCode**:
-     - write the file from that platform's card: the folder, the fields, tool names from its tool table (an unknown Antigravity tool can hang the agent), the model values, and OpenCode `permission` instead of tools;
+   - **Target platform.** Claude Code by default. For **Antigravity, OpenCode or Codex**:
+     - write the file from that platform's card: the folder, the fields, tool names from its tool table (an unknown Antigravity tool can hang the agent), the model values, and OpenCode V2 `permissions` array instead of tools (or Codex TOML with `sandbox_mode`);
      - validate with `--platform <target>`;
      - skip the runs in step 5, but still write the benchmarks;
      - end with a ready-to-paste prompt that runs them on the target platform.
@@ -77,7 +77,7 @@ You create a "developer", "tester" or "architect" agent because the user named a
 
 6. **Independent review.** Use the Agent tool with `subagent_type: "stablehand:artifact-reviewer"`. Pass:
    - the agent file and the contract;
-   - the absolute paths of the **target** platform's card (`claude-code.md`, `antigravity.md` or `opencode.md` in `${CLAUDE_PLUGIN_ROOT}/references/`) and of `${CLAUDE_PLUGIN_ROOT}/references/writing-for-agents.md`.
+   - the absolute paths of the **target** platform's card (`claude-code.md`, `antigravity.md`, `opencode.md` or `codex.md` in `${CLAUDE_PLUGIN_ROOT}/references/`) and of `${CLAUDE_PLUGIN_ROOT}/references/writing-for-agents.md`.
 
    Fix blocking findings. After fixing, run the reviewer once more on the fixed artifact and record its final verdict in the results file.
 

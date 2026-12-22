@@ -1,6 +1,6 @@
 ---
-name: validating-artifacts
-description: "Checks skills, subagents, rules and instruction files against the formats OpenCode, Claude Code and Antigravity accept, and finds cross-platform collisions in a project, using a bundled linter. Use when asked to validate or lint agent artifacts, when a skill or agent does not load, or before committing them. Not for behavior testing or for linting application code."
+name: "validating-artifacts"
+description: "Checks skills, subagents, rules and instruction files against the formats OpenCode, Claude Code, Antigravity and Codex accept, and finds cross-platform collisions in a project, using a bundled linter. Use when asked to validate or lint agent artifacts, when a skill or agent does not load, or before committing them. Not for behavior testing or for linting application code."
 metadata:
   opencode/slash: "true"
 ---
@@ -30,7 +30,7 @@ uv run "<abs>/scripts/lint.py" --platform opencode "<absolute folder>"
 uv run "<abs>/scripts/lint.py" --project "<absolute project root>"
 ```
 
-Add `--platform claude-code` or `--platform antigravity` to check artifacts for those platforms. Add `--json` for machine output, and `--strict` to fail on warnings.
+Add `--platform claude-code`, `--platform antigravity` or `--platform codex` to check artifacts for those platforms. Add `--json` for machine output, and `--strict` to fail on warnings.
 
 ## Process
 
@@ -46,6 +46,7 @@ Add `--platform claude-code` or `--platform antigravity` to check artifacts for 
    | S014 | `metadata.opencode/*` is not a string "true" or "false" | quote the value |
    | A040 / A042 / A046 / A049 | OpenCode agent field is missing or invalid | add `description`, use `mode: subagent`, and write `permissions` rules with the V2 actions (`shell`, `subagent`, `edit`) |
    | A043 | OpenCode model lacks a provider prefix | use `provider/model-id`, for example `deepseek/deepseek-flash` |
+   | A050–A056 | invalid Codex TOML agent syntax or field | fix TOML and check `codex.md` section 3 |
    | P003 | the same skill ID is reachable through two folders | rename one, or set `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1` (see `references/coexistence.md`) |
    | I004 | CLAUDE.md hides AGENTS.md | start CLAUDE.md with `@AGENTS.md` |
 

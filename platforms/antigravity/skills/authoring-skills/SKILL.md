@@ -1,6 +1,6 @@
 ---
-name: authoring-skills
-description: "Creates or improves one skill for a given repository and platform (Antigravity by default; Claude Code or OpenCode on request) and proves with evals that it changes the agent's behavior. Use when asked to write, scaffold, improve, refactor or fix triggering of a skill, or turn a conversation into a skill. Not for subagents, always-loaded instructions or rules, porting existing artifacts, or running a skill."
+name: "authoring-skills"
+description: "Creates or improves one skill for a given repository and platform (Antigravity by default; Claude Code, OpenCode or Codex on request) and proves with evals that it changes the agent's behavior. Use when asked to write, scaffold, improve, refactor or fix triggering of a skill, or turn a conversation into a skill. Not for subagents, always-loaded instructions or rules, porting existing artifacts, or running a skill."
 ---
 
 A skill earns its place by changing behavior. Prove the failure first, write the minimum that fixes it, and stop when the re-test passes.
@@ -27,7 +27,7 @@ You write the skill before watching the agent fail. Warning signs:
 0. **Target** (details in `references/targets.md`).
    - **Target repository.** Take it from the request; ask if missing. Use the current directory only if it is not the stablehand repo (stablehand has top-level `contracts/` and `platforms/`). **Never write the skill into stablehand.**
    - **Access & Workspace.** `run_command` in Antigravity requires `Cwd` to be within the active workspace. When running commands in the target, ensure the target folder is added to the workspace (multi-root workspace in App/IDE, or `agy --add-dir <target>` / `/add-dir` in CLI) or launch `agy` from the target folder.
-   - **Target platform.** Antigravity by default. For **Claude Code or OpenCode**:
+   - **Target platform.** Antigravity by default. For **Claude Code, OpenCode or Codex**:
      - draft from that platform's card;
      - place the skill in that platform's native location (respecting `references/coexistence.md`);
      - validate with `--platform <target>`;
@@ -85,7 +85,7 @@ You write the skill before watching the agent fail. Warning signs:
 
 6. **Independent review.** Delegate to `artifact-reviewer` using `invoke_subagent`. Pass:
    - the skill folder path and the brief;
-   - absolute paths to the **target** platform's card (`references/antigravity.md`, `references/claude-code.md`, or `references/opencode.md`) and `references/writing-for-agents.md` inside this skill's folder;
+   - absolute paths to the **target** platform's card (`references/antigravity.md`, `references/claude-code.md`, `references/opencode.md`, or `references/codex.md`) and `references/writing-for-agents.md` inside this skill's folder;
    - the results file.
    Fix blocking findings. Tell the user about any you disagree with. After fixing, run the reviewer once more on the fixed artifact and record its final verdict in the results file.
 

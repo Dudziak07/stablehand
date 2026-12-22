@@ -1,6 +1,6 @@
 ---
-name: designing-agent-setups
-description: "Designs the agent setup of a repository (this one, or another repo the user names): which instructions, skills, subagents and hooks it needs on Claude Code, Antigravity or OpenCode. Then it builds them one by one with the other stablehand skills. Use when asked to set up, plan, audit or overhaul agents/skills for a repo, or when someone asks for role agents such as a developer, tester or orchestrator agent. Not for editing one named skill or agent."
+name: "designing-agent-setups"
+description: "Designs the agent setup of a repository (this one, or another repo the user names): which instructions, skills, subagents and hooks it needs on Claude Code, Antigravity, OpenCode or Codex. Then it builds them one by one with the other stablehand skills. Use when asked to set up, plan, audit or overhaul agents/skills for a repo, or when someone asks for role agents such as a developer, tester or orchestrator agent. Not for editing one named skill or agent."
 argument-hint: "[target repo path] [platform]"
 ---
 
@@ -9,8 +9,8 @@ Turn "make the agent work better on repo X" into a small, justified set of artif
 Reference material (read when a step says so):
 - `${CLAUDE_PLUGIN_ROOT}/references/targets.md`: the target repo, access to it, and platforms other than Claude Code.
 - `${CLAUDE_PLUGIN_ROOT}/references/decision-guide.md`: which primitive fits each need, the five reasons for a subagent, anti-patterns.
-- `${CLAUDE_PLUGIN_ROOT}/references/coexistence.md`: placement when Antigravity or OpenCode also open the repo.
-- `${CLAUDE_PLUGIN_ROOT}/references/claude-code.md`: file locations, fields and limits. For other target platforms, use `antigravity.md` or `opencode.md` in the same folder instead.
+- `${CLAUDE_PLUGIN_ROOT}/references/coexistence.md`: placement when Antigravity, OpenCode or Codex also open the repo.
+- `${CLAUDE_PLUGIN_ROOT}/references/claude-code.md`: file locations, fields and limits. For other target platforms, use `antigravity.md`, `opencode.md` or `codex.md` in the same folder instead.
 
 ## Anti-pattern: the org chart
 You build a team of role agents (developer, tester, architect, orchestrator) because it mirrors a human team. Warning signs:
@@ -23,13 +23,13 @@ You build a team of role agents (developer, tester, architect, orchestrator) bec
 1. **Establish the target** (details in `targets.md`).
    - **Target repo.** Take the path from `$ARGUMENTS` or the request; if none was given, ask for it. Use the current directory only if it is not the stablehand repo (stablehand has top-level `contracts/` and `platforms/`). **Never write artifacts into stablehand.**
    - **Access.** If the target is outside the current working directory, ask the user to run `/add-dir <path>` (or restart with `claude --add-dir <path>`) before reading it.
-   - **Platform(s).** Claude Code unless the user names Antigravity or OpenCode.
+   - **Platform(s).** Claude Code unless the user names Antigravity, OpenCode or Codex.
    - **Root.** Confirm the repository root: the git root (`git -C <path> rev-parse --show-toplevel`) and its README.
    - Confirm in one line: target path, platform(s), goal.
 
 2. **Inventory the target (read-only).**
    - Stack and commands: package manifests, scripts, Makefile/justfile, CI workflows.
-   - Existing customization: `CLAUDE.md`, `AGENTS.md`, `.claude/{skills,agents,rules,settings.json}`, and `.agents/`, `.opencode/` if present.
+   - Existing customization: `CLAUDE.md`, `AGENTS.md`, `AGENTS.override.md`, `.claude/{skills,agents,rules,settings.json}`, and `.agents/`, `.opencode/`, `.codex/` if present.
    - Run the validator in project mode:
      `uv run "${CLAUDE_PLUGIN_ROOT}/skills/validating-artifacts/scripts/lint.py" --project <target>`
    - For a large codebase, delegate the sweep to the built-in `Explore` agent and ask it for commands, conventions and hotspots.
