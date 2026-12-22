@@ -1,5 +1,5 @@
 ---
-name: evaluating-artifacts
+name: "evaluating-artifacts"
 description: "Builds and runs evaluations for a repository's Antigravity skills and subagents: trigger sets, behavior scenarios and agent benchmarks, compared against a baseline without the artifact. Use when asked to test, benchmark, evaluate or compare versions of a skill or agent in a repository. Not for running project unit tests or static format validation."
 ---
 
@@ -15,7 +15,7 @@ Reference material:
 0. **Target.** All runs occur in the repository owning the artifact (the target), never in stablehand.
    - Read and write in the target repository using absolute paths or by adding it to the workspace.
    - **Access & Workspace.** `run_command` in Antigravity requires `Cwd` to be within the active workspace. When running commands in the target repository or in its worktree/scratch copy, ensure the target folder or scratch directory is added to the workspace (multi-root workspace in App/IDE, or `agy --add-dir <path>` / `/add-dir` in CLI).
-   - Artifacts for Claude Code or OpenCode cannot be executed locally. Write the eval files and hand off a prompt for that platform.
+   - Artifacts for Claude Code, OpenCode or Codex cannot be executed locally. Write the eval files and hand off a prompt for that platform.
    - **Confirmation.** Confirm in one line: `Target: <path> · Platform: <platform> · Evaluating: <artifact>`.
 
 1. **Locate or create the eval set** in `<target>/.stablehand/evals/skills/<name>/` or `<target>/.stablehand/evals/agents/<name>/`:

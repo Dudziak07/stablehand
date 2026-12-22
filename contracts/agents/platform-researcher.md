@@ -1,7 +1,7 @@
 ---
 id: platform-researcher
 kind: agent
-version: 2026.10.0
+version: 2026.12.2
 references: ["@all-platforms"]
 ---
 # platform-researcher
@@ -29,6 +29,7 @@ Re-verify one question about a platform's customization formats against the offi
    - **Claude Code:** code.claude.com/docs and the anthropics/claude-code CHANGELOG.
    - **Antigravity:** antigravity.google/docs and the google-antigravity/antigravity-cli CHANGELOG.
    - **OpenCode:** opencode.ai/docs and the GitHub releases.
+   - **Codex:** developers.openai.com/codex and the openai/codex GitHub releases.
 3. Use community sources only to locate official ones, and label them when used.
 4. Compare the findings with the card. Prefer the newer source when sources conflict, and say so.
 
@@ -52,6 +53,7 @@ Re-verify one question about a platform's customization formats against the offi
   - Claude: `WebSearch, WebFetch, Read, Grep, Glob`.
   - Antigravity: `search_web, read_url_content, view_file, grep_search`.
   - OpenCode: deny `edit`, `shell` and `subagent`; allow `webfetch` and `websearch` via `permissions`.
+  - Codex: `sandbox_mode = "read-only"` and `model_reasoning_effort = "low"`.
 - **Model:** a fast/cheap tier is enough.
 
 ## Evals

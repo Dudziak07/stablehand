@@ -2,6 +2,26 @@
 
 stablehand uses calendar versioning, `YYYY.M.N` (see [contracts/README.md](contracts/README.md#versioning)).
 
+## 2026.12.2
+
+Refreshed all four platform cards, linter rules, shared guides, contracts, skills, agents, and READMEs for late-December 2026 releases (`Last verified: 2026-12-22`), and smoke-tested all four upgraded CLIs live.
+
+- **Google Antigravity (`shared/references/antigravity.md`, `tools/lint.py`):**
+  - updated checked versions to App `2.42.0`, IDE `2.10.0` (changelog & local), and CLI `agy` `1.6.2` (local & releases): **Gemini Helium** across all plans (`gemini-helium-{low,medium,high,xhigh}`, defaults to `High`, Orchestrator executor), `agy agentview` / `/detach`, `/rewind` in `--remote-agent`, `/plugin` hook review step, `read_file` without `<line>:` prefixes (`1.6.1+`), and optional per-agent Gemini model slugs (`1.6.2+`);
+  - aligned active tool names with live docs (`read_file`, `write_file`, `edit_file`, `list_resources`, `read_resource`), removed obsolete `AG_TOOL_ALIASES`, noted verbatim `hooks.json` matcher behavior and fail-open user/workspace `PreToolUse` hooks, and recorded live `agy 1.6.2` verification (`init.tools` still reports Cortex names while `step_update.tool_name` emits `read_file` / `write_file`).
+- **Claude Code (`shared/references/claude-code.md`):**
+  - refreshed for `2.1.355` (local & changelog): `opus` → **Opus 5.6** (`claude-opus-5-6`) and `sonnet` → **Sonnet 5.6** (`claude-sonnet-5-6`) with `medium` default effort, subagent concurrency cap raised from `20` to `64` (`v2.1.349+`), `CLAUDE_CONFIG_DIR` breaking change (`v2.1.347`), `MEMORY.md` 200-line / 25 KB warning, `Bash(cmd *)` `xargs` boundary, `sandbox.filesystem.ask`, `UserPromptSubmit` attachments, `SubagentStop` + `SubagentHandback`, `bin/` as note in `claude plugin validate --strict`, and `claude -p` exit `1` on skill prompt failure.
+- **OpenCode (`shared/references/opencode.md`):**
+  - refreshed for `v2.6.7` releases (local `v2.6.6`): **DeepSeek V4.1 Flash (1214)** (`deepseek/deepseek-flash`), native Rust/Rune Desktop rewrite (`v2.6.0`), Markdown/JSON session exports, inline HTML previews, `Persistent` variant, 1 MiB Code Mode `tools.shell` cap, `./gui-experimental` + `plugin.toml`, and `experimental.step` hook.
+- **OpenAI Codex CLI (`shared/references/codex.md`):**
+  - refreshed for `codex-cli 0.179.0` (local & releases): **GPT-6.3 Astra** default model, `codex exec --json` reporting tool calls, hook prompts, and subagent activity (`v0.178.0+`), `/goal` + `/persistent`, Windows Cloud chats `/agents`, `$` skill picker in Cloud, `/mcp login` autocomplete, and symlink/retry sandbox hardening (`v0.179.0`).
+- **Tools, guides, contracts & skills:**
+  - updated `tools/lint.py` (active Antigravity file/resource tools, `gemini-*` model slug info `A033`), `tools/tests/test_lint.py` (81 passing tests), `tools/install.py` (removed non-existent `opencode agent list` hints), and `.agents/skills/auditing-stablehand/SKILL.md` (added Codex and `antigravity-cli` releases);
+  - added Codex parity and Dec 2026 model calibration across `eval-protocol.md`, `decision-guide.md`, `writing-for-agents.md`, and 8 contracts (`version: 2026.12.2`); switched `upgrading-artifacts` to `@all-platforms` references;
+  - harmonized all 4 platforms' skills/agents/READMEs (double-quoted YAML frontmatter, V2 `permissions` and `subagent` fixes, full Codex skill parity including `"" | codex exec --ephemeral --trust --json`).
+- **Live CLI smoke verification (2026-12-22):**
+  - `agy 1.6.2` (`plugin validate --strict` PASS; negative 0 skill reads, positive read `authoring-skills/SKILL.md`), `claude 2.1.355` (`claude-sonnet-5-6`, `plugin validate` PASS; negative 0 `Skill` calls, positive invoked `stablehand:authoring-skills`), `opencode v2.6.6` (`deepseek/deepseek-flash`, negative 0 `skill` calls, positive invoked `authoring-skills` with closed stdin `"" |`), and `codex-cli 0.179.0` (`doctor` OK; negative 0 tool calls, positive read `authoring-skills/SKILL.md` via JSONL).
+
 ## 2026.12.1
 
 Refreshed all four platform cards, coexistence table, sources, and synced copies for mid-December 2026 releases (`Last verified: 2026-12-11`).

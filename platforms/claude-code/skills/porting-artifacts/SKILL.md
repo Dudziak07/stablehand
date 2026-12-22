@@ -1,6 +1,6 @@
 ---
-name: porting-artifacts
-description: "Ports a skill, subagent or instruction file between Claude Code, Antigravity and OpenCode, keeping its behavior while rewriting fields, tool names, model tiers, paths and invocation syntax for the target. Use when asked to port, convert, adapt or migrate an agent or skill to another platform, or to start a new platform folder in stablehand. Not for creating new artifacts or same-platform edits."
+name: "porting-artifacts"
+description: "Ports a skill, subagent or instruction file between Claude Code, Antigravity, OpenCode and Codex, keeping its behavior while rewriting fields, tool names, model tiers, paths and invocation syntax for the target. Use when asked to port, convert, adapt or migrate an agent or skill to another platform, or to start a new platform folder in stablehand. Not for creating new artifacts or same-platform edits."
 argument-hint: "[artifact path] [target platform]"
 ---
 <!-- stablehand-lint: ignore S024 -->
@@ -11,6 +11,7 @@ Reference material (read the source and target cards in full before mapping):
 - `${CLAUDE_PLUGIN_ROOT}/references/claude-code.md`
 - `${CLAUDE_PLUGIN_ROOT}/references/antigravity.md`
 - `${CLAUDE_PLUGIN_ROOT}/references/opencode.md`
+- `${CLAUDE_PLUGIN_ROOT}/references/codex.md`
 - `${CLAUDE_PLUGIN_ROOT}/references/targets.md`: the target repo and access to it.
 - `${CLAUDE_PLUGIN_ROOT}/references/coexistence.md`: where the port may live without leaking into other platforms.
 - `${CLAUDE_PLUGIN_ROOT}/references/writing-for-agents.md`: model calibration for the target.
@@ -28,25 +29,27 @@ Reference material (read the source and target cards in full before mapping):
 
 3. **Map**, field by field, using the cards' tables:
    - **Frontmatter.** Keep supported fields; translate the equivalents; record dropped fields as **lossy**. Examples:
-     - Claude `disable-model-invocation: true` → Antigravity `disable-model-invocation: true` (also state "run only when requested" in the description for older surfaces) → OpenCode `metadata.opencode/autoinvoke: "false"`.
+     - Claude `disable-model-invocation: true` → Antigravity `disable-model-invocation: true` (also state "run only when requested" in the description for older surfaces) → OpenCode `metadata.opencode/autoinvoke: "false"` → Codex has no equivalent key (**lossy**; state "run only when explicitly requested" in `description`).
      - Claude `user-invocable: false` → Antigravity `disable-slash-command: true`.
+     - **Agent format:** Markdown frontmatter (Claude Code, Antigravity, OpenCode) ↔ TOML (`codex`: `name`, `description`, `developer_instructions`, `sandbox_mode`, `model_reasoning_effort`).
    - **Tools.** Abstract capability → target names:
-     - Claude `Read, Grep, Glob` → Antigravity `[view_file, grep_search, find_by_name]` → OpenCode V2 `permissions` array denying `edit`, `shell`, `webfetch`, `websearch` and `subagent` (see the OpenCode card).
-     - A restricted shell (a Claude hook, or the source's intent such as "only `git diff`") becomes an exact allow-list on OpenCode using the V2 `shell` action: deny `"*"`, then allow `"git diff --staged"` and `"git diff --staged -- *"`. Avoid trailing wildcards that admit writing flags (`git diff --output=<file>`).
+     - Claude `Read, Grep, Glob` → Antigravity `[read_file, grep_search, find_by_name]` (active doc names; `hooks.json` matchers require `read_file`/`write_file`/`edit_file` verbatim, while `agy 1.5.x` `init.tools` still exposes Cortex names — see `antigravity.md` section 5) → OpenCode V2 `permissions` array denying `edit`, `shell`, `webfetch`, `websearch` and `subagent` (see the OpenCode card) → Codex `sandbox_mode = "read-only"`.
+     - A restricted shell (a Claude hook, or the source's intent such as "only `git diff`") becomes an exact allow-list on OpenCode using the V2 `shell` action: deny `"*"`, then allow `"git diff --staged"` and `"git diff --staged -- *"`. Avoid trailing wildcards that admit writing flags (`git diff --output=<file>`). On Codex, record fine-grained command allow-lists as **lossy** when mapped to coarse `sandbox_mode`.
      - Write/execute access maps the same way. Read-only must stay read-only.
-   - **Model tier:**
-     - same as the caller → `inherit` / `inherit` / omit;
-     - fast / lightest → `haiku` / `flash` or `flash_lite` / `deepseek/deepseek-flash`;
-     - strongest → `opus` / `pro` / `deepseek/deepseek-v4-pro`.
+   - **Model tier (Claude / Antigravity / OpenCode / Codex):**
+     - same as the caller → `inherit` / `inherit` / omit / omit;
+     - fast / lightest → `haiku` / `flash` or `flash_lite` / `deepseek/deepseek-flash` / `model_reasoning_effort = "low"`;
+     - strongest → `opus` / `pro` / `deepseek/deepseek-v4-pro` / `model_reasoning_effort = "high"`.
    - **Invocation syntax in the body:**
-     - loading a skill: Claude "Use the Skill tool to load `x`" → Antigravity "invoke `/x`, or read its SKILL.md" → OpenCode "call the skill tool with id `x`";
-     - delegation: Agent tool → `invoke_subagent` / `@x` → the `subagent` tool / `@x`.
+     - loading a skill: Claude "Use the Skill tool to load `x`" → Antigravity "invoke `/x`, or read its SKILL.md" → OpenCode "call the skill tool with id `x`" → Codex "`$<skill-id>`";
+     - delegation: Agent tool → `invoke_subagent` / `@x` → the `subagent` tool / `@x` → explicit spawn prompt in Codex.
    - **Paths.** Replace `${CLAUDE_SKILL_DIR}`, `${CLAUDE_PLUGIN_ROOT}` and `$ARGUMENTS` with paths relative to the skill folder, stated explicitly ("the script `scripts/<name>.py` in this skill's folder").
    - **Placement.** Choose the target location from `coexistence.md`, so the port is not also loaded by another platform.
 
 4. **Calibrate** for the target model (see `writing-for-agents.md`):
    - DeepSeek (OpenCode): numbered single-action steps, exact commands, output templates, an explicit output language.
    - Antigravity: double-quote every frontmatter string, and give explicit stop conditions.
+   - Codex: concise imperative steps, exact verification commands, explicit `sandbox_mode` and output templates for TOML subagents.
 
 5. **Validate** with the target platform's rules:
    `uv run "${CLAUDE_PLUGIN_ROOT}/skills/validating-artifacts/scripts/lint.py" --platform <target> <paths>`

@@ -1,5 +1,5 @@
 ---
-name: scenario-runner
+name: "scenario-runner"
 description: "Executes one eval scenario exactly as an ordinary user's agent would and reports what happened verbatim, without grading itself. The caller states the mode — baseline (ignore the named artifact) or with-artifact (read and follow it) — and the working directory. Use for baseline and re-test runs when authoring or evaluating skills and subagents."
 model: inherit
 color: orange

@@ -1,5 +1,5 @@
 ---
-name: platform-researcher
+name: "platform-researcher"
 description: "Re-verifies one question about Claude Code, Antigravity, OpenCode or Codex customization formats (skill/agent fields, paths, rules, plugins, hooks) against official docs and changelogs, and reports what changed versus a given reference card, with URLs and dates. Use when a card may be stale, before porting to a platform, or when an artifact fails to load and the card can't explain why."
 tools: WebSearch, WebFetch, Read, Grep, Glob
 model: haiku

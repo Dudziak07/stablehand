@@ -8,6 +8,7 @@ Audit and upgrade existing artifacts in a target repository against the current 
 
 Reference material:
 - `${CLAUDE_PLUGIN_ROOT}/references/claude-code.md`: current Claude Code fields, tools, hooks, and limits.
+- `${CLAUDE_PLUGIN_ROOT}/references/antigravity.md`, `${CLAUDE_PLUGIN_ROOT}/references/opencode.md`, `${CLAUDE_PLUGIN_ROOT}/references/codex.md`: cards for other target platforms in multi-platform repos.
 - `${CLAUDE_PLUGIN_ROOT}/references/writing-for-agents.md`: current model calibration and progressive disclosure rules.
 - `${CLAUDE_PLUGIN_ROOT}/references/eval-protocol.md`: A/B evals and decision rules.
 - `${CLAUDE_PLUGIN_ROOT}/references/decision-guide.md`: when to keep, rewrite, or retire an agent or skill.

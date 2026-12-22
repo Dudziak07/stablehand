@@ -1,6 +1,6 @@
 ---
-name: designing-agent-setups
-description: "Designs the agent setup for a repository: which instructions, skills, subagents and hooks it needs on Antigravity, Claude Code or OpenCode. Then it builds them one by one with the other stablehand skills. Use when asked to set up, plan, audit or overhaul agents and skills for a repository, or when asked for role agents (developer, tester, orchestrator). Not for authoring or fixing one named skill or agent, general coding tasks, or platform reference questions."
+name: "designing-agent-setups"
+description: "Designs the agent setup for a repository: which instructions, skills, subagents and hooks it needs on Antigravity, Claude Code, OpenCode or Codex. Then it builds them one by one with the other stablehand skills. Use when asked to set up, plan, audit or overhaul agents and skills for a repository, or when asked for role agents (developer, tester, orchestrator). Not for authoring or fixing one named skill or agent, general coding tasks, or platform reference questions."
 ---
 
 Turn "make the agent work better on repo X" into a small, justified set of artifacts, built in repo X and verified one at a time. You deliver a blueprint the user approved plus the files it lists, not advice.
@@ -26,13 +26,13 @@ You build a team of role agents (developer, tester, architect, orchestrator) bec
 1. **Establish the target** (details in `references/targets.md`).
    - **Target repository.** Take the path from the user's prompt; if missing, ask for it. Use the current directory only if it is not the stablehand repo (stablehand has top-level `contracts/` and `platforms/`). **Never write artifacts into stablehand itself.**
    - **Access & Workspace.** In Antigravity, read and write files using absolute paths. When running commands in the target, ensure the target folder is added to the workspace (multi-root workspace in App/IDE, or `agy --add-dir <target>` / `/add-dir` in CLI) or launch `agy` from the target folder.
-   - **Platform(s).** Antigravity by default, unless the user specifies Claude Code or OpenCode.
+   - **Platform(s).** Antigravity by default, unless the user specifies Claude Code, OpenCode or Codex.
    - **Root.** Confirm the repository root: the git root (`git -C <path> rev-parse --show-toplevel`) and its README.
    - **Confirmation.** Confirm in one line: `Target: <path> · Platform: <platform> · Building: <what>`.
 
 2. **Inventory the target (read-only).**
    - Collect stack and commands: package manifests, scripts, build tools, CI workflows.
-   - Collect existing customizations: `AGENTS.md`, `GEMINI.md`, `.agents/rules/`, `.agents/skills/`, `.agents/agents/`, `.agents/plugins/`, and any `.claude/` or `.opencode/` folders.
+   - Collect existing customizations: `AGENTS.md`, `AGENTS.override.md`, `GEMINI.md`, `.agents/rules/`, `.agents/skills/`, `.agents/agents/`, `.agents/plugins/`, and any `.claude/`, `.opencode/` or `.codex/` folders.
    - Run the validator in project mode:
      Determine the absolute path to `../validating-artifacts/scripts/lint.py` resolved from the directory containing this `SKILL.md`. Run:
      `uv run "<absolute-path-to-scripts/lint.py>" --project "<target>"`

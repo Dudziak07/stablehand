@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/Dudziak07/stablehand/actions/workflows/ci.yml/badge.svg)](https://github.com/Dudziak07/stablehand/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![version](https://img.shields.io/badge/version-2026.12.1-informational)](https://github.com/Dudziak07/stablehand/releases)
+[![version](https://img.shields.io/badge/version-2026.12.2-informational)](https://github.com/Dudziak07/stablehand/releases)
 
 **A stable for building agents.** stablehand is not a pack of ready-made coding agents. It is the tack room you visit to build the *right* skills, subagents and instructions for **your** repository, on the platform you use: Claude Code, Google Antigravity, OpenCode or OpenAI Codex CLI.
 
@@ -89,11 +89,11 @@ Evals and results are saved in your repository under `.stablehand/`. You can com
 | [OpenCode](platforms/opencode/) (with DeepSeek or any provider) | ✅ implemented | outcome gain in 4 of 5 behavior scenarios, 3 runs per arm ([results](platforms/opencode/evals/RESULTS.md)) |
 | [OpenAI Codex CLI](platforms/codex/) (`codex`, VS Code extension) | ✅ implemented | `codex-cli 0.172.0` (`gpt-6-luna`): 2/2 negative control, outcome gain on `persona-agents-pushback` (0/2 → 2/2), target isolation verified on `external-target-repo` ([results](platforms/codex/evals/RESULTS.md)) |
 
-On every platform the negative control passes: no stablehand skill fires on an unrelated request. Each platform implements the same [contracts](contracts/) (2026.11.1) and was ported and tested by that platform's own agent. More platforms can be added: see [docs/adding-a-platform.md](docs/adding-a-platform.md).
+On every platform the negative control passes: no stablehand skill fires on an unrelated request. Each platform implements the same [contracts](contracts/) (2026.12.2) and was ported and tested by that platform's own agent. More platforms can be added: see [docs/adding-a-platform.md](docs/adding-a-platform.md).
 
 ## What's inside
 
-**Skills** (invoke them directly with `/stablehand:<skill>` in Claude Code and Antigravity, or `/<skill>` in OpenCode, or just describe what you need):
+**Skills** (invoke them directly with `/stablehand:<skill>` in Claude Code and Antigravity, `/<skill>` in OpenCode, or `$<skill>` in Codex, or just describe what you need):
 
 | Skill | What it does |
 |---|---|
@@ -175,7 +175,7 @@ The linter is also bundled with the `validating-artifacts` skill, so the agents 
 contracts/          what each stablehand skill/agent must do (platform-neutral)
 evals/              shared scenarios + trigger sets that prove it
 shared/references/  decision guide, writing guide, coexistence matrix, eval protocol, platform cards
-platforms/<p>/      the implementation for platform p (Claude plugin, Antigravity plugin, OpenCode files)
+platforms/<p>/      the implementation for platform p (Claude plugin, Antigravity plugin, OpenCode files, Codex files)
 tools/              lint.py · sync.py · install.py (+ tests)
 docs/               architecture, adding a platform, sources
 ```

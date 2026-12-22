@@ -1,6 +1,6 @@
 ---
-name: authoring-skills
-description: "Creates or improves one skill for a given repository and platform (Claude Code by default; Antigravity or OpenCode on request) and proves with evals that it changes the agent's behavior. Use when someone needs a skill for this or another repo, asks to write, scaffold, refactor or fix triggering of a skill, or wants the current conversation turned into a skill. Not for subagents, CLAUDE.md/AGENTS.md, or porting."
+name: "authoring-skills"
+description: "Creates or improves one skill for a given repository and platform (Claude Code by default; Antigravity, OpenCode or Codex on request) and proves with evals that it changes the agent's behavior. Use when someone needs a skill for this or another repo, asks to write, scaffold, refactor or fix triggering of a skill, or wants the current conversation turned into a skill. Not for subagents, CLAUDE.md/AGENTS.md, or porting."
 argument-hint: "[target repo path] [what the skill should do]"
 ---
 
@@ -9,7 +9,7 @@ A skill earns its place by changing behavior. Prove the failure first, write the
 Reference material:
 - `${CLAUDE_PLUGIN_ROOT}/references/targets.md`: the target repo, access to it, and target platforms other than Claude Code.
 - `${CLAUDE_PLUGIN_ROOT}/references/writing-for-agents.md`: read before drafting.
-- `${CLAUDE_PLUGIN_ROOT}/references/claude-code.md`, section 2: fields, locations, limits. For other target platforms, read `antigravity.md` or `opencode.md` in the same folder instead.
+- `${CLAUDE_PLUGIN_ROOT}/references/claude-code.md`, section 2: fields, locations, limits. For other target platforms, read `antigravity.md`, `opencode.md` or `codex.md` in the same folder instead.
 - `${CLAUDE_PLUGIN_ROOT}/references/eval-protocol.md`: eval file formats and the decision rule.
 - `${CLAUDE_PLUGIN_ROOT}/references/decision-guide.md`: when the request is really an agent, a rule or a hook.
 
@@ -24,7 +24,7 @@ You write the skill before watching the agent fail. Warning signs:
 0. **Target** (details in `targets.md`).
    - **Target repo.** Take it from the request or `$ARGUMENTS`; ask if it is missing. Use the current directory only if it is not the stablehand repo (stablehand has top-level `contracts/` and `platforms/`). **Never write the skill into stablehand.**
    - **Access.** If the target is outside the working directory, ask the user to run `/add-dir <path>` first.
-   - **Target platform.** Claude Code by default. For **Antigravity or OpenCode**:
+   - **Target platform.** Claude Code by default. For **Antigravity, OpenCode or Codex**:
      - draft from that platform's card;
      - put the skill in that platform's folder (respecting `coexistence.md`);
      - validate with `--platform <target>`;
@@ -85,7 +85,7 @@ You write the skill before watching the agent fail. Warning signs:
 
 6. **Independent review.** Use the Agent tool with `subagent_type: "stablehand:artifact-reviewer"`. Pass:
    - the skill folder path and the brief;
-   - the absolute paths of the **target** platform's card (`claude-code.md`, `antigravity.md` or `opencode.md` in `${CLAUDE_PLUGIN_ROOT}/references/`) and of `${CLAUDE_PLUGIN_ROOT}/references/writing-for-agents.md`;
+   - the absolute paths of the **target** platform's card (`claude-code.md`, `antigravity.md`, `opencode.md` or `codex.md` in `${CLAUDE_PLUGIN_ROOT}/references/`) and of `${CLAUDE_PLUGIN_ROOT}/references/writing-for-agents.md`;
    - the results file.
 
    Fix blocking findings. Tell the user about any you disagree with. After fixing, run the reviewer once more on the fixed artifact and record its final verdict in the results file.

@@ -9,6 +9,7 @@ Audit and upgrade existing artifacts in a target repository against the current 
 
 Reference material (in this skill's folder):
 - `references/opencode.md`: current OpenCode V2 fields, `permissions` array, and DeepSeek notes.
+- `references/claude-code.md`, `references/antigravity.md`, `references/codex.md`: cards for other target platforms in multi-platform repos.
 - `references/writing-for-agents.md`: current model calibration and progressive disclosure rules.
 - `references/eval-protocol.md`: A/B evals and decision rules.
 - `references/decision-guide.md`: when to keep, rewrite, or retire an agent or skill.
@@ -17,7 +18,7 @@ Reference material (in this skill's folder):
 
 ## Process
 
-0. **Target.** Establish the target repository and platform (`references/targets.md`). If the target is outside the workspace, approve the `external_directory` prompt. Confirm in one line:
+0. **Target.** Establish the target repository and platform (`references/targets.md`). If OpenCode prompts for `external_directory` access to a target outside the workspace, approve it. Confirm in one line:
    `Target: <path> · Platform: <platform> · Upgrading: <scope>`
 
 1. **Inventory & manifest (read-only).**

@@ -1,5 +1,5 @@
 ---
-name: artifact-reviewer
+name: "artifact-reviewer"
 description: "Independent, read-only reviewer of one agent artifact (skill folder, subagent file, CLAUDE.md/AGENTS.md or rule). Give it the artifact path, the brief or contract it must satisfy, the target platform and the reference card paths; it returns a verdict and numbered findings ranked by severity. Use after drafting or changing an artifact, before handing it to the user."
 tools: Read, Grep, Glob
 model: inherit

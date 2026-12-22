@@ -1,5 +1,5 @@
 ---
-name: writing-project-instructions
+name: "writing-project-instructions"
 description: "Writes, trims or audits the always-loaded instructions of a given repository (CLAUDE.md, AGENTS.md, .claude/rules, Antigravity rules) so they hold only facts the agent cannot infer from the code. Use when asked to create, update, shorten or clean up CLAUDE.md or AGENTS.md for this or another repo, add a path-specific rule, or share instructions between Claude Code and other agents. Not for task procedures (use authoring-skills) or human docs."
 argument-hint: "[target repo path]"
 ---
@@ -19,7 +19,7 @@ Reference material:
    - **Access.** If the target is outside the working directory, ask the user to run `/add-dir <path>` first.
    - **Confirm** in one line: `Target: <path> · Platform: <platform> · Building: <what>`.
 
-1. **Inventory the target.** Read the existing `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, `.claude/rules/`, `.agents/rules/`, the README, manifests and scripts, and CI. Ask which agent platforms open the repo, if that isn't known.
+1. **Inventory the target.** Read the existing `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, `AGENTS.override.md`, `.claude/rules/`, `.agents/rules/`, `.codex/`, the README, manifests and scripts, and CI. Ask which agent platforms open the repo, if that isn't known.
 
 2. **Collect candidate facts**:
    - **Commands:** build, test, a single test, lint, format, run locally.
@@ -38,7 +38,7 @@ Reference material:
 
 4. **Choose files** (see `coexistence.md`):
    - **Claude Code only:** `CLAUDE.md`.
-   - **Shared with Antigravity/OpenCode:** `AGENTS.md` is canonical. Claude Code reads AGENTS.md only when no CLAUDE.md is in that directory. If Claude-only facts are needed, create `CLAUDE.md` starting with `@AGENTS.md`, then the Claude-only lines.
+   - **Shared with Antigravity/OpenCode/Codex:** `AGENTS.md` is canonical. Claude Code reads AGENTS.md only when no CLAUDE.md is in that directory. If Claude-only facts are needed, create `CLAUDE.md` starting with `@AGENTS.md`, then the Claude-only lines. For Codex local/temporary overrides, use `AGENTS.override.md` (no frontmatter, 32 KiB default cap).
    - **Facts for some paths only:** `.claude/rules/<topic>.md` with frontmatter `paths: ["migrations/**"]`. On Antigravity, use `.agents/rules/<topic>.md` with `trigger: glob` and `globs:` (see `antigravity.md`, section 2).
    - **Personal, not shared:** `CLAUDE.local.md` (gitignored).
 

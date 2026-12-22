@@ -421,15 +421,33 @@ def test_antigravity_agent_flash_lite_and_new_documented_tools(tmp_path):
     assert not ({"A031", "A032", "A033"} & codes(report))
 
 
-def test_antigravity_agent_model_facing_alias_is_error_with_hint(tmp_path):
+def test_antigravity_agent_active_file_and_resource_tools_are_clean(tmp_path):
     f = write(tmp_path / "agents" / "worker.md",
-              '---\nname: worker\ndescription: "Edits."\ntools: [read_file, edit_file, write_file]\n---\nWork.\n')
+              '---\nname: worker\ndescription: "Edits."\n'
+              'tools: [read_file, write_file, edit_file, list_resources, read_resource]\n---\nWork.\n')
     report = run_path(f, "antigravity")
-    msgs = [x.message for x in report.findings if x.code == "A031" and x.level == "error"]
-    assert len(msgs) == 3
-    assert any("view_file" in m for m in msgs)
-    assert any("replace_file_content" in m for m in msgs)
-    assert any("write_to_file" in m for m in msgs)
+    assert not ({"A031", "A032"} & codes(report))
+
+    bad = write(tmp_path / "agents" / "bad.md",
+                '---\nname: bad\ndescription: "Bad."\ntools: [read_file, Read, bogus_tool]\n---\nWork.\n')
+    bad_report = run_path(bad, "antigravity")
+    bad_msgs = [x.message for x in bad_report.findings if x.code == "A031" and x.level == "error"]
+    assert len(bad_msgs) == 2
+    assert any("Read" in m for m in bad_msgs)
+    assert any("bogus_tool" in m for m in bad_msgs)
+
+
+def test_antigravity_agent_gemini_model_slug_emits_info_and_invalid_errors(tmp_path):
+    ok = write(tmp_path / "agents" / "helium.md",
+               '---\nname: helium\ndescription: "Runs on Helium."\nmodel: gemini-helium-high\n---\nWork.\n')
+    ok_report = run_path(ok, "antigravity")
+    assert not codes(ok_report, "error")
+    assert "A033" in codes(ok_report, "info")
+
+    for val in ("bogus", "[pro]"):
+        bad = write(tmp_path / "agents" / f"bad-{val.strip('[]')}.md",
+                    f'---\nname: bad\ndescription: "Bad."\nmodel: {val}\n---\nWork.\n')
+        assert "A033" in codes(run_path(bad, "antigravity"), "error")
 
 
 def test_antigravity_skill_disable_model_invocation(tmp_path):

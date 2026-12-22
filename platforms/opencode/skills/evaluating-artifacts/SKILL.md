@@ -1,5 +1,5 @@
 ---
-name: evaluating-artifacts
+name: "evaluating-artifacts"
 description: "Builds and runs evals for a repository's OpenCode skills and subagents: trigger tests, behavior scenarios and agent benchmarks, compared against a run without the artifact. It records a ship/iterate/drop decision. Use when asked to test, benchmark, compare versions of, or check triggering of a skill or agent in this or another repo. Not for running the project's own test suite or for format checks."
 metadata:
   opencode/slash: "true"
@@ -16,9 +16,9 @@ Reference material:
 
 0. **Target.** All runs happen in the repository that owns the artifact (the target), not in stablehand.
    - Confirm in one line: `Target: <path> · Platform: <platform> · Building: <what>`.
-   - If the target is outside the workspace, approve the `external_directory` prompt.
+   - If OpenCode prompts for `external_directory` access to a target outside the workspace, approve it.
    - Commands: for `opencode run`, run it from "<target-or-scratch>" (it has no `--dir` flag). For every other command that runs the target's code, use `cd "<target>" && <command>`; do not pass `--project "<target>"` to `uv run` from the stablehand folder.
-   - Artifacts for Claude Code or Antigravity cannot be run from here. Write the eval files, then give a ready-to-paste prompt that runs them on that platform.
+   - Artifacts for Claude Code, Antigravity or Codex cannot be run from here. Write the eval files, then give a ready-to-paste prompt that runs them on that platform.
 
 1. **Locate or create the eval set** in `<target>/.stablehand/evals/skills/<name>/` or `<target>/.stablehand/evals/agents/<name>/`:
    - skills: `triggers.yaml` and `scenarios/*.md`;

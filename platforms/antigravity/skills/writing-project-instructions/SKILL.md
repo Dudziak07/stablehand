@@ -1,6 +1,6 @@
 ---
-name: writing-project-instructions
-description: "Writes, trims or audits always-loaded project instructions (AGENTS.md, GEMINI.md, .agents/rules, CLAUDE.md) so they contain only non-inferable facts and verified commands. Use when asked to create, update, shorten or audit AGENTS.md, GEMINI.md or rules, add path-scoped rules, or align instructions across Antigravity, Claude Code and OpenCode. Not for task-specific procedures (use authoring-skills) or user documentation."
+name: "writing-project-instructions"
+description: "Writes, trims or audits always-loaded project instructions (AGENTS.md, AGENTS.override.md, GEMINI.md, .agents/rules, CLAUDE.md) so they contain only non-inferable facts and verified commands. Use when asked to create, update, shorten or audit AGENTS.md, GEMINI.md or rules, add path-scoped rules, or align instructions across Antigravity, Claude Code, OpenCode and Codex. Not for task-specific procedures (use authoring-skills) or user documentation."
 ---
 
 Every line in an always-loaded file costs context on every task. Keep only facts the agent cannot infer from the repository, and verify every command you write down.
@@ -19,10 +19,10 @@ Reference material (read when a step says so):
 0. **Target.**
    - **Target repository.** Take it from the user's prompt; ask if missing. Use the current directory only if it is not the stablehand repo. Never write into stablehand.
    - **Access & Workspace.** `run_command` in Antigravity requires `Cwd` to be within the active workspace. When running commands in the target, ensure the target folder is added to the workspace (multi-root workspace in App/IDE, or `agy --add-dir <target>` / `/add-dir` in CLI) or launch `agy` from the target folder.
-   - **Target platform.** Establish which platforms open the repo (Antigravity by default, or Claude Code / OpenCode).
+   - **Target platform.** Establish which platforms open the repo (Antigravity by default, or Claude Code / OpenCode / Codex).
    - **Confirmation.** Confirm in one line: `Target: <path> · Platform: <platform> · Building: <what>`.
 
-1. **Inventory the target.** Read existing `AGENTS.md`, `GEMINI.md`, `.agents/rules/*.md`, `CLAUDE.md`, `.claude/rules/`, README, package manifests, scripts, and CI configurations. Ask which platforms open the repository if not already known.
+1. **Inventory the target.** Read existing `AGENTS.md`, `AGENTS.override.md`, `GEMINI.md`, `.agents/rules/*.md`, `CLAUDE.md`, `.claude/rules/`, `.codex/`, README, package manifests, scripts, and CI configurations. Ask which platforms open the repository if not already known.
 
 2. **Collect candidate facts**:
    - **Commands:** build, test, single test, lint, format, run locally.
@@ -47,7 +47,7 @@ Reference material (read when a step says so):
      - or `trigger: manual` for `@`-mention only (not supported in Antigravity CLI)
      - keep each file under 24 KB.
    - **Claude Code compatibility:** if Claude Code also opens the repository, create `CLAUDE.md` starting with `@AGENTS.md` followed by Claude-specific directives.
-   - **OpenCode compatibility:** OpenCode reads `AGENTS.md` natively.
+   - **OpenCode & Codex compatibility:** OpenCode reads `AGENTS.md` natively. Codex reads `AGENTS.md` and `AGENTS.override.md` (no frontmatter, 32 KiB default cap).
 
 5. **Write.** Use short, imperative bullet points under distinct headings (Commands, Conventions, Boundaries, Gotchas). Keep total length ≤ 150 lines.
 

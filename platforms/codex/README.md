@@ -1,6 +1,6 @@
 # stablehand for OpenAI Codex CLI
 
-**Status: ✅ implemented (evals: 3-scenario headless batch on `codex-cli 0.172.0`, `gpt-6-luna`; see [evals/RESULTS.md](evals/RESULTS.md)).** Contracts: 2026.11.1. See [PORT-NOTES.md](PORT-NOTES.md). [BOOTSTRAP.md](BOOTSTRAP.md) records the porting specification.
+**Status: ✅ implemented (evals: 3-scenario headless batch on `codex-cli 0.172.0`, `gpt-6-luna`; see [evals/RESULTS.md](evals/RESULTS.md)).** Contracts: 2026.12.2. See [PORT-NOTES.md](PORT-NOTES.md). [BOOTSTRAP.md](BOOTSTRAP.md) records the porting specification.
 
 ## Target layout
 

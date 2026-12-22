@@ -1,6 +1,6 @@
 ---
-name: porting-artifacts
-description: "Ports a skill, subagent or instruction file between OpenCode, Claude Code and Antigravity, keeping its behavior while rewriting fields, tool names, model tiers, paths and invocation syntax for the target. Use when asked to port, convert, adapt or migrate an agent or skill to another platform, or to start a new platform folder in stablehand. Not for creating new artifacts or same-platform edits."
+name: "porting-artifacts"
+description: "Ports a skill, subagent or instruction file between OpenCode, Claude Code, Antigravity and Codex, keeping its behavior while rewriting fields, tool names, model tiers, paths and invocation syntax for the target. Use when asked to port, convert, adapt or migrate an agent or skill to another platform, or to start a new platform folder in stablehand. Not for creating new artifacts or same-platform edits."
 metadata:
   opencode/slash: "true"
 ---
@@ -21,7 +21,7 @@ Reference material (read the source and target cards in full before mapping):
 
 1. **Identify** the source artifact(s), the source platform, the target platform, and the target folder (a project or a stablehand `platforms/<target>/` folder). If a card may be stale for the fields involved, use the subagent tool with the agent `platform-researcher` before mapping.
    - Confirm in one line: `Target: <path> · Platform: <target platform> · Building: <what>`.
-   - Access: if the target is outside the workspace, approve the `external_directory` prompt.
+   - Access: if OpenCode prompts for `external_directory` access to a target outside the workspace, approve it.
 
 2. **Extract the contract.**
    - Use the existing one if there is one (stablehand: `contracts/<kind>/<id>.md`).
@@ -29,24 +29,26 @@ Reference material (read the source and target cards in full before mapping):
 
 3. **Map**, field by field, using the cards' tables:
    - **Frontmatter.** Keep supported fields; translate the equivalents; record dropped fields as **lossy**. Examples:
-     - Claude `disable-model-invocation: true` maps to Antigravity `disable-model-invocation: true` (also state "run only when requested" in the description for older surfaces) and to OpenCode `metadata.opencode/autoinvoke: "false"`.
+     - Claude `disable-model-invocation: true` maps to Antigravity `disable-model-invocation: true` (also state "run only when requested" in the description for older surfaces), to OpenCode `metadata.opencode/autoinvoke: "false"`, and has no Codex equivalent (**lossy**; state "run only when explicitly requested" in `description`).
      - Claude `user-invocable: false` maps to Antigravity `disable-slash-command: true`.
+     - **Agent format:** Markdown frontmatter (OpenCode, Claude Code, Antigravity) ↔ TOML (`codex`: `name`, `description`, `developer_instructions`, `sandbox_mode`, `model_reasoning_effort`).
    - **Tools.** Abstract capability to target names. Read-only means `edit`, `shell`, `webfetch`, `websearch` and `subagent` are denied unless the source explicitly allowed them:
-     - Claude `Read, Grep, Glob` maps to Antigravity `[view_file, grep_search, find_by_name]` and to OpenCode `permissions` denying `edit`, `shell`, `webfetch`, `websearch` and `subagent`.
-     - Write or execute access maps the same way. A restricted source shell becomes an exact allow-list on the target. Keep every pattern exact: never use a trailing wildcard such as `git diff*` or `git log *`, which also admits `--output=<file>`. For OpenCode, use the V2 `shell` action with the card's reviewer example: deny `"*"`, then allow `"git diff --staged"` and `"git diff --staged -- *"`.
-   - **Model tier:**
-     - same as the caller: inherit, inherit, omit;
-     - fast / lightest: `haiku`, `flash` or `flash_lite`, `deepseek/deepseek-flash`;
-     - strongest: `opus`, `pro`, `deepseek/deepseek-v4-pro`.
+     - Claude `Read, Grep, Glob` maps to Antigravity `[read_file, grep_search, find_by_name]` (active doc names; `hooks.json` matchers require `read_file`/`write_file`/`edit_file` verbatim, while `agy 1.5.x` `init.tools` still exposes Cortex names — see `references/antigravity.md` section 5), to OpenCode `permissions` denying `edit`, `shell`, `webfetch`, `websearch` and `subagent`, and to Codex `sandbox_mode = "read-only"`.
+     - Write or execute access maps the same way. A restricted source shell becomes an exact allow-list on the target (or **lossy** on Codex when mapped to coarse `sandbox_mode`). Keep every pattern exact: never use a trailing wildcard such as `git diff*` or `git log *`, which also admits `--output=<file>`. For OpenCode, use the V2 `shell` action with the card's reviewer example: deny `"*"`, then allow `"git diff --staged"` and `"git diff --staged -- *"`.
+   - **Model tier (Claude / Antigravity / OpenCode / Codex):**
+     - same as the caller: inherit, inherit, omit, omit;
+     - fast / lightest: `haiku`, `flash` or `flash_lite`, `deepseek/deepseek-flash`, `model_reasoning_effort = "low"`;
+     - strongest: `opus`, `pro`, `deepseek/deepseek-v4-pro`, `model_reasoning_effort = "high"`.
    - **Invocation syntax in the body:**
-     - loading a skill: Claude's dedicated skill-loading step becomes Antigravity "invoke `/x`, or read its SKILL.md" and OpenCode "call the skill tool with id `x`";
-     - delegation: Claude's delegation tool becomes `invoke_subagent` or `@x` in Antigravity, and the subagent tool or `@x` in OpenCode.
+     - loading a skill: Claude's dedicated skill-loading step becomes Antigravity "invoke `/x`, or read its SKILL.md", OpenCode "call the skill tool with id `x`", and Codex "`$<skill-id>`";
+     - delegation: Claude's delegation tool becomes `invoke_subagent` or `@x` in Antigravity, the subagent tool or `@x` in OpenCode, and an explicit spawn prompt in Codex.
    - **Paths.** Replace the source platform's skill-dir and plugin-root variables, and its argument placeholders, with paths relative to the skill folder, stated explicitly ("the script `scripts/<name>.py` in this skill's folder").
    - **Placement.** Choose the target location from `references/coexistence.md`, so the port is not also loaded by another platform.
 
 4. **Calibrate** for the target model (see `references/writing-for-agents.md`):
    - DeepSeek (OpenCode): numbered single-action steps, exact commands, output templates, an explicit output language.
    - Antigravity: double-quote every frontmatter string, and give explicit stop conditions.
+   - Codex: concise imperative steps, exact verification commands, explicit `sandbox_mode` and output templates for TOML subagents.
 
 5. **Validate** with the target platform's rules: call the skill tool with id `validating-artifacts`, and tell it the paths and `--platform <target>`. For Antigravity agents, an unknown tool name is an error: it can hang the agent.
 

@@ -1,5 +1,5 @@
 ---
-name: auditing-stablehand
+name: "auditing-stablehand"
 description: "Audits and updates the stablehand repository itself: runs sync, tool tests, artifact linters, contract parity, native plugin validators, and verifies platform cards against live official docs. Use when asked to check, audit, self-test, or refresh stablehand itself or its platform cards. Not for authoring, validating, or evaluating artifacts for another target repository."
 ---
 
@@ -15,9 +15,10 @@ Verify first that the current repository has top-level `contracts/` and `platfor
    This checks generated copy sync, `tools/tests`, card age (`<= 90` days), artifact linting for every platform and this skill, contract parity, release version consistency across manifests/`README.md`/`CHANGELOG.md`, and native CLI validators (`agy` and `claude`, when installed).
 
 2. **Verify platform cards against live sources** (when asked if stablehand is up to date or when a card is stale):
-   - **Antigravity:** fetch `https://antigravity.google/llms.txt` and `.md` page mirrors (`customization-discovery.md`, `skills.md`, `rules.md`, `subagents.md`, `plugins.md`, `build-plugins.md`, `hooks.md`, `mcp.md`, `models.md`, `cli/headless.md`, `changelog.md`), plus `https://antigravity.google/schemas/v1/plugin.json`. Inspect local `agy --version`, `agy models`, and `agy -p "Reply OK." --output-format stream-json`.
+   - **Antigravity:** fetch `https://antigravity.google/llms.txt` and `.md` page mirrors (`customization-discovery.md`, `skills.md`, `rules.md`, `subagents.md`, `plugins.md`, `build-plugins.md`, `hooks.md`, `mcp.md`, `models.md`, `cli/headless.md`, `changelog.md`), `https://antigravity.google/schemas/v1/plugin.json`, and `google-antigravity/antigravity-cli` releases. Inspect local `agy --version`, `agy models`, and `agy -p "Reply OK." --output-format stream-json`.
    - **Claude Code:** check `code.claude.com/docs` and `anthropics/claude-code` `CHANGELOG.md`.
    - **OpenCode:** check `opencode.ai/docs`, `models.dev`, and `anomalyco/opencode` releases.
+   - **Codex:** check `developers.openai.com/codex` and `openai/codex` stable releases (`github.com/openai/codex/releases`), plus local `codex --version` (`codex.cmd` on Windows) and `codex doctor`.
    Record exact versions checked and today's date (`Last verified: YYYY-MM-DD`) in each verified card under `shared/references/` and in `docs/sources.md`.
 
 3. **Apply updates in stablehand order:**

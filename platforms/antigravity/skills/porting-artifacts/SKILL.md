@@ -1,6 +1,6 @@
 ---
-name: porting-artifacts
-description: "Ports skills, subagents or instruction files between Google Antigravity, Claude Code and OpenCode, preserving behavior while translating fields, tools, model tiers, paths and invocation syntax. Use when asked to port, convert, adapt or migrate an agent or skill to another platform, or when bootstrapping a new platform folder. Not for authoring new artifacts from scratch or same-platform edits."
+name: "porting-artifacts"
+description: "Ports skills, subagents or instruction files between Google Antigravity, Claude Code, OpenCode and Codex, preserving behavior while translating fields, tools, model tiers, paths and invocation syntax. Use when asked to port, convert, adapt or migrate an agent or skill to another platform, or when bootstrapping a new platform folder. Not for authoring new artifacts from scratch or same-platform edits."
 ---
 <!-- stablehand-lint: ignore S024 -->
 
@@ -28,25 +28,27 @@ Reference material (read source and target cards before mapping):
 
 3. **Map field-by-field** using platform card tables:
    - **Frontmatter.** Retain supported fields; translate equivalents; document dropped fields as **lossy**. Examples:
-     - Claude `disable-model-invocation: true` → Antigravity `disable-model-invocation: true` (also state "run only when requested" in the description for older surfaces) → OpenCode `metadata.opencode/autoinvoke: "false"`.
+     - Claude `disable-model-invocation: true` → Antigravity `disable-model-invocation: true` (also state "run only when requested" in the description for older surfaces) → OpenCode `metadata.opencode/autoinvoke: "false"` → Codex has no equivalent key (**lossy**; state "run only when explicitly requested" in `description`).
      - Claude `user-invocable: false` → Antigravity `disable-slash-command: true`.
+     - **Agent format:** Markdown frontmatter (Antigravity, Claude Code, OpenCode) ↔ TOML (`codex`: `name`, `description`, `developer_instructions`, `sandbox_mode`, `model_reasoning_effort`).
    - **Tools.** Map capabilities to target names:
-     - Read-only: every write, shell and network capability is denied unless the source explicitly allowed it. Claude `Read, Grep, Glob` → Antigravity `[view_file, grep_search, find_by_name, list_dir]` → OpenCode V2 `permissions` array denying `edit`, `shell`, `webfetch`, `websearch` and `subagent` (see the OpenCode card).
-     - A restricted shell (a Claude hook or the source's intent such as "only `git diff`") becomes an exact allow-list on OpenCode using the V2 `shell` action: deny `"*"`, then allow `"git diff --staged"` and `"git diff --staged -- *"`. Allow only these exact patterns: no `"git diff"` with a trailing `*` or ` *`, because any trailing wildcard admits writing flags such as `git diff --output=<file>`.
-     - Write/execute access maps the same way. Read-only must stay read-only. For Antigravity, use canonical Cortex tool names from `references/antigravity.md` section 5 (`view_file`, `replace_file_content`, `write_to_file`), never model-facing aliases (`read_file`, `edit_file`, `write_file`).
-   - **Model tier (order: Claude / Antigravity / OpenCode):**
-     - same as caller → `inherit` / `inherit` / omit;
-     - lightest / fast → `haiku` / `flash_lite` or `flash` / `deepseek/deepseek-flash`;
-     - strongest → `opus` / `pro` / `deepseek/deepseek-v4-pro`.
+     - Read-only: every write, shell and network capability is denied unless the source explicitly allowed it. Claude `Read, Grep, Glob` → Antigravity `[read_file, grep_search, find_by_name, list_dir]` → OpenCode V2 `permissions` array denying `edit`, `shell`, `webfetch`, `websearch` and `subagent` (see the OpenCode card) → Codex `sandbox_mode = "read-only"`.
+     - A restricted shell (a Claude hook or the source's intent such as "only `git diff`") becomes an exact allow-list on OpenCode using the V2 `shell` action: deny `"*"`, then allow `"git diff --staged"` and `"git diff --staged -- *"`. Allow only these exact patterns: no `"git diff"` with a trailing `*` or ` *`, because any trailing wildcard admits writing flags such as `git diff --output=<file>`. On Codex, record fine-grained command allow-lists as **lossy** when mapped to coarse `sandbox_mode`.
+     - Write/execute access maps the same way. Read-only must stay read-only. For Antigravity, verify tool names against `references/antigravity.md` section 5 (`read_file`, `write_file`, `edit_file` are the documented active names required verbatim by `hooks.json` matchers; Cortex names remain in `agy 1.5.x` `init.tools`).
+   - **Model tier (order: Claude / Antigravity / OpenCode / Codex):**
+     - same as caller → `inherit` / `inherit` / omit / omit;
+     - lightest / fast → `haiku` / `flash_lite` or `flash` / `deepseek/deepseek-flash` / `model_reasoning_effort = "low"`;
+     - strongest → `opus` / `pro` / `deepseek/deepseek-v4-pro` / `model_reasoning_effort = "high"`.
    - **Invocation syntax in body:**
-     - loading a skill: Claude Skill tool → Antigravity "invoke `/<skill>` or read its `SKILL.md`" → OpenCode "call skill tool with id";
-     - delegation: Claude Agent tool → Antigravity `invoke_subagent` / `@<agent>` → OpenCode `subagent` tool / `@<agent>`.
+     - loading a skill: Claude Skill tool → Antigravity "invoke `/<skill>` or read its `SKILL.md`" → OpenCode "call skill tool with id" → Codex "`$<skill-id>`";
+     - delegation: Claude Agent tool → Antigravity `invoke_subagent` / `@<agent>` → OpenCode `subagent` tool / `@<agent>` → explicit spawn prompt in Codex.
    - **Paths.** Replace platform-specific variables with explicit relative paths (e.g., "the script in `scripts/<name>.py` inside this skill").
    - **Placement.** Consult `references/coexistence.md` to avoid unintentional loading.
 
 4. **Calibrate** for the target model (`references/writing-for-agents.md`):
    - Gemini (Antigravity): double-quote every frontmatter string, state clear stop conditions and structured output templates.
    - DeepSeek (OpenCode): numbered single-action steps, exact commands, explicit language.
+   - Codex: concise imperative steps, exact verification commands, explicit `sandbox_mode` and output templates for TOML subagents.
 
 5. **Validate** using the target platform's rules:
    Determine the absolute path to `../validating-artifacts/scripts/lint.py` resolved from the directory containing this `SKILL.md`. Run:

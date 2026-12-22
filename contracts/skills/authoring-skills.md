@@ -1,7 +1,7 @@
 ---
 id: authoring-skills
 kind: skill
-version: 2026.11.1
+version: 2026.12.2
 references: [targets.md, writing-for-agents.md, eval-protocol.md, decision-guide.md, coexistence.md, "@all-platforms"]
 ---
 # authoring-skills
@@ -83,7 +83,7 @@ Create or improve **one** skill for a target repository and target platform (def
 
 ## Platform adaptation
 - **Access to a target repository outside the workspace** (`targets.md`).
-- **Skill location and frontmatter extras.** For example, Claude `disable-model-invocation`, Antigravity `disable-slash-command`, and OpenCode `metadata.opencode/*`.
+- **Skill location and frontmatter extras.** For example, Claude `disable-model-invocation`, Antigravity `disable-slash-command`, OpenCode `metadata.opencode/*`, and Codex `.agents/skills/` with standard Agent Skills frontmatter.
 - **How to run the scenario-runner in isolation:** a git worktree of the target repo, created by the caller.
 - **The real-loader trigger command** for the platform.
 - **How the validator is invoked.**

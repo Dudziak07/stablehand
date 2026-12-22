@@ -1,5 +1,5 @@
 ---
-name: evaluating-artifacts
+name: "evaluating-artifacts"
 description: "Builds and runs evals for a repository's Claude Code skills and subagents: trigger tests, behavior scenarios and agent benchmarks, compared against a run without the artifact. It records a ship/iterate/drop decision. Use when asked to test, benchmark, compare versions of, or check triggering of a skill or agent in this or another repo. Not for running the project's own test suite or for format checks."
 argument-hint: "[artifact path in the target repo]"
 ---
@@ -15,7 +15,7 @@ Reference material:
 
 0. **Target.** All runs happen in the repository that owns the artifact (the target), not in stablehand.
    - If the target is outside the working directory, ask the user to run `/add-dir <path>`.
-   - Artifacts for Antigravity or OpenCode cannot be run from here. Write the eval files, then give a ready-to-paste prompt that runs them on that platform.
+   - Artifacts for Antigravity, OpenCode or Codex cannot be run from here. Write the eval files, then give a ready-to-paste prompt that runs them on that platform.
    - **Confirm** in one line: `Target: <path> · Platform: <platform> · Evaluating: <artifact>`.
 
 1. **Locate or create the eval set** in `<target>/.stablehand/evals/skills/<name>/` or `<target>/.stablehand/evals/agents/<name>/`:

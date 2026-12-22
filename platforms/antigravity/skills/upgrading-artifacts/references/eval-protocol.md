@@ -100,12 +100,12 @@ Decision: ship | iterate | drop — <one line why>
 
 Runs cost model usage. Before starting more than ~10 runs, tell the user how many will run.
 
-| Purpose | Claude Code | Antigravity | OpenCode |
-|---|---|---|---|
-| Behavior run (fast) | `scenario-runner` subagent via the Agent tool | `scenario-runner` custom agent via `invoke_subagent` (App/CLI) | `scenario-runner` subagent via the subagent tool / `@scenario-runner` |
-| Real-loader run (triggers, delegation) | `cd "<target>" && claude -p "<prompt>" --output-format stream-json --verbose --max-turns 3`; look for a `Skill` call with the name, or an `Agent` call with that `subagent_type` | `agy -p "<prompt>" --output-format stream-json`, started in the target; look in NDJSON `step_update` events for `tool_name` / `tool_info` (skill file reads) and `subagent_info.subagents[].type_name` (delegation); pass `--model <slug>` and pin `--mode` (`v1.5.7+` defaults to `auto` where sandbox is available) | `opencode run "<prompt>" --format json` (from the target); look for a `skill` call with the id, or a `subagent` call |
-| Packaged suite | `claude plugin eval <plugin-dir> --allow-tools Write Edit` (WITH vs WITHOUT delta; shell grants need WSL2 on Windows) | — | — |
-| Model under test | `--model` / `ANTHROPIC_MODEL`; DeepSeek profile via env | `model:` in the runner agent, or `--model <slug>` / `--effort` in `agy -p` | `--model deepseek/deepseek-flash` |
+| Purpose | Claude Code | Antigravity | OpenCode | Codex |
+|---|---|---|---|---|
+| Behavior run (fast) | `scenario-runner` subagent via the Agent tool | `scenario-runner` custom agent via `invoke_subagent` (App/CLI) | `scenario-runner` subagent via the subagent tool / `@scenario-runner` | `scenario-runner` custom agent (`.codex/agents/scenario-runner.toml`) spawned explicitly |
+| Real-loader run (triggers, delegation) | `cd "<target>" && claude -p "<prompt>" --output-format stream-json --verbose --max-turns 3`; look for a `Skill` call with the name, or an `Agent` call with that `subagent_type` | `agy -p "<prompt>" --output-format stream-json`, started in the target; look in NDJSON `step_update` events for `tool_name` / `tool_info` (skill file reads) and `subagent_info.subagents[].type_name` (delegation); pass `--model <slug>` and pin `--mode` (`v1.5.7+` defaults to `auto` where sandbox is available) | `opencode run "<prompt>" --format json` (from the target); look for a `skill` call with the id, or a `subagent` call | `"" \| codex exec --ephemeral --trust --json --sandbox read-only -C "<target>" "<prompt>"` (`codex.cmd` on Windows; `< /dev/null` on POSIX); `0.178.0+` JSONL events report tool calls, hook prompts, and subagent activity |
+| Packaged suite | `claude plugin eval <plugin-dir> --allow-tools Write Edit` (WITH vs WITHOUT delta; shell grants need WSL2 on Windows) | — | — | — |
+| Model under test | `--model` / `ANTHROPIC_MODEL`; DeepSeek profile via env | `model:` in the runner agent, or `--model <slug>` / `--effort` in `agy -p` | `--model deepseek/deepseek-flash` | `model` / `model_reasoning_effort` in TOML or `-m` / `-c` flags |
 
 **Isolation for behavior runs.** Give the runner a git worktree of the **target** repo (`git -C "<target>" worktree add "<scratch>" HEAD`) or a scratch copy, and remove it afterwards (`git -C "<target>" worktree remove "<scratch>"`).
 - Built-in isolation options, such as Claude's `isolation: "worktree"`, create a worktree of the *current* repository. When you work from stablehand, that is the wrong repository.
