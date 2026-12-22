@@ -8,11 +8,11 @@ Read this before proposing any artifact. Default to the smallest primitive that 
 | Need | Primitive | Why |
 |---|---|---|
 | Facts true for almost every task in the repo: build/test commands, non-obvious conventions, boundaries | **Project instructions** (AGENTS.md / CLAUDE.md / rules) | Always loaded, so every line costs context on every task. Keep only what the agent cannot infer from the code. |
-| Facts that apply only to some paths (e.g. `migrations/**`) | **Path-scoped rule** (`.claude/rules` with `paths:`, Antigravity `trigger: glob`) | Loaded only when those files are touched. |
+| Facts that apply only to some paths (e.g. `migrations/**`) | **Path-scoped rule** (`.claude/rules` with `paths:`, Antigravity `trigger: glob`, or Codex `AGENTS.override.md` / nested `AGENTS.md`) | Loaded only when those files are touched. |
 | A procedure or body of knowledge needed for some tasks (how we release, how we write tests here) | **Skill** | Loaded on demand. Composable. User-invocable as `/name` on every supported platform. |
 | Work that needs its own context window, independence, different permissions, a different model, or parallel execution | **Subagent / custom agent** | See the five reasons below. Isolation has a price: no conversation history, only the final message comes back. |
 | Something that must happen every time, deterministically (format after edit, block a dangerous command) | **Hook** | Instructions can be forgotten; hooks cannot. |
-| A shortcut the user types | **Skill** (user-invoked) | Custom commands are legacy: Claude Code merged them into skills, Antigravity deprecated legacy Markdown workflows in favor of skills (Dynamic Workflows `/run-workflow` are Python orchestration scripts), OpenCode exposes skills as `/name`. |
+| A shortcut the user types | **Skill** (user-invoked) | Custom commands are legacy: Claude Code merged them into skills, Antigravity deprecated legacy Markdown workflows in favor of skills (Dynamic Workflows `/run-workflow` are Python orchestration scripts), OpenCode exposes skills as `/name`, and Codex invokes skills with `$<skill-id>`. |
 | Access to an external system | **MCP server** | Out of scope for stablehand authoring, but list it in the blueprint when needed. |
 | Nothing — the baseline already behaves well | **Nothing** | An artifact that changes nothing is pure context cost. |
 
@@ -35,7 +35,7 @@ If none applies, write a skill and let the main agent use it.
 - **Knowledge inside agent prompts.** The same conventions pasted into several agents drift apart. Put knowledge in skills; agents load them.
 - **The mega-skill.** One skill that covers planning, coding, testing and release. Split by trigger: if two parts would be invoked by different requests, they are different skills.
 - **Procedures in always-loaded rules.** A 40-line release procedure in AGENTS.md costs context on every task. Move it to a skill and leave a one-line pointer if needed.
-- **Duplicating built-ins.** Every platform ships a read-only exploration agent (Claude Code `Explore`, OpenCode `explore`, Antigravity `research`) and a general worker. Do not rebuild them.
+- **Duplicating built-ins.** Every platform ships a read-only exploration agent (Claude Code `Explore`, OpenCode `explore`, Antigravity `research`, Codex `explorer`) and a general worker (incl. Codex `worker`). Do not rebuild them.
 
 ## Typical outcome for an application repository
 
