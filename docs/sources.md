@@ -1,6 +1,6 @@
 # Sources and credits
 
-stablehand's text is original. The ideas below come from public work, credited here with links. Platform facts were last verified on 2026-12-11 (Claude Code 2.1.345, Antigravity App 2.39.0 / IDE 2.10.0 / CLI 1.5.27, OpenCode 2.5.1, Codex CLI 0.177.1).
+stablehand's text is original. The ideas below come from public work, credited here with links. Platform facts were last verified on 2026-12-22 (Claude Code 2.1.355, Antigravity App 2.42.0 / IDE 2.10.0 / CLI 1.6.2, OpenCode 2.6.7, Codex CLI 0.179.0).
 
 ## Platform documentation (facts)
 - Claude Code: https://code.claude.com/docs/en/skills, /sub-agents, /memory, /hooks, /mcp, /settings-reference, /model-config, /agent-teams, /plugins/manifest-reference, /plugins/marketplace-reference, /plugin-evals; changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md

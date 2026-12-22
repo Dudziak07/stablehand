@@ -2,7 +2,7 @@
 
 The platforms read each other's folders. A skill tailored for one platform can leak into another, and OpenCode rejects duplicate skill names. Read this before placing artifacts in a repository that more than one harness opens.
 
-Last verified: 2026-12-11 (Claude Code 2.1.345, Antigravity App 2.39.0 / IDE 2.10.0 / CLI 1.5.27, OpenCode 2.5.1, Codex 0.177.1; sources in each platform card).
+Last verified: 2026-12-22 (Claude Code 2.1.355, Antigravity App 2.42.0 / IDE 2.10.0 / CLI 1.6.2, OpenCode 2.6.7, Codex CLI 0.179.0; sources in each platform card).
 
 ## Who reads what — project scope
 
