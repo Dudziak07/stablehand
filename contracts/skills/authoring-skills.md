@@ -83,7 +83,7 @@ Create or improve **one** skill for a target repository and target platform (def
 
 ## Platform adaptation
 - **Access to a target repository outside the workspace** (`targets.md`).
-- **Skill location and frontmatter extras.** For example, Claude `disable-model-invocation`, Antigravity `disable-slash-command`, and OpenCode `metadata.opencode/*`.
+- **Skill location and frontmatter extras.** For example, Claude `disable-model-invocation`, Antigravity `disable-slash-command`, OpenCode `metadata.opencode/*`, and Codex `.agents/skills/` with standard Agent Skills frontmatter.
 - **How to run the scenario-runner in isolation:** a git worktree of the target repo, created by the caller.
 - **The real-loader trigger command** for the platform.
 - **How the validator is invoked.**

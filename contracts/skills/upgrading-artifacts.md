@@ -2,7 +2,7 @@
 id: upgrading-artifacts
 kind: skill
 version: 2026.11.1
-references: [targets.md, writing-for-agents.md, eval-protocol.md, decision-guide.md, coexistence.md, "@platform"]
+references: [targets.md, writing-for-agents.md, eval-protocol.md, decision-guide.md, coexistence.md, "@all-platforms"]
 ---
 # upgrading-artifacts
 
@@ -14,7 +14,7 @@ Audit and upgrade existing skills, subagents, rules, and instruction files in **
   - "upgrade/refresh/audit our existing skills or agents";
   - "update skills created with an older stablehand or model version";
   - "rewrite this old skill for the newer model";
-  - "check if our `.claude` / `.agents` / `.opencode` artifacts are stale".
+  - "check if our `.claude` / `.agents` / `.opencode` / `.codex` artifacts are stale".
 - **Should not:**
   - creating a brand-new skill or agent from scratch (that is `authoring-skills` or `authoring-agents`);
   - porting an artifact to a different platform (that is `porting-artifacts`);

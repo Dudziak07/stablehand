@@ -6,7 +6,8 @@ description: "Audits and upgrades existing skills, subagents, rules, and instruc
 Audit and upgrade existing artifacts in a target repository against the current platform card and model guidance. Never write target artifacts into stablehand, and never edit any artifact before the user approves the upgrade plan.
 
 Reference material (bundled inside this skill's folder):
-- `references/antigravity.md`: current Antigravity fields, canonical Cortex tool names, and limits.
+- `references/antigravity.md`: current Antigravity fields, tool names, hooks, and limits.
+- `references/claude-code.md`, `references/opencode.md`, `references/codex.md`: cards for other target platforms in multi-platform repos.
 - `references/writing-for-agents.md`: current model calibration and progressive disclosure rules.
 - `references/eval-protocol.md`: A/B evals and decision rules.
 - `references/decision-guide.md`: when to keep, rewrite, or retire an agent or skill.
@@ -25,7 +26,7 @@ Reference material (bundled inside this skill's folder):
      `uv run "<absolute-path-to-scripts/lint.py>" --project "<target>"`
    - Read `references/antigravity.md` and `references/writing-for-agents.md`. If a relevant field may be stale relative to `Last verified`, delegate a check to `platform-researcher` via `invoke_subagent`.
 
-2. **Review.** For each artifact in scope, delegate to `artifact-reviewer` via `invoke_subagent`, passing the artifact path plus absolute paths to the target platform card and `references/writing-for-agents.md`. Identify deprecated fields, model-facing tool aliases (`read_file`, `edit_file`, `write_file`) in agent `tools:`, legacy model workarounds (such as `"Think step-by-step"` boilerplate), or oversized always-loaded instructions.
+2. **Review.** For each artifact in scope, delegate to `artifact-reviewer` via `invoke_subagent`, passing the artifact path plus absolute paths to the target platform card and `references/writing-for-agents.md`. Identify deprecated fields, unknown tool names, retired Cortex names (`view_file`, `write_to_file`, `replace_file_content`) in `hooks.json` matchers, legacy model workarounds (such as `"Think step-by-step"` boilerplate), or oversized always-loaded instructions.
 
 3. **Upgrade plan (approval gate).** Present a table with one row per artifact:
    `Path | Recorded version | Findings | Action (keep / patch / rewrite / retire) | Reason`

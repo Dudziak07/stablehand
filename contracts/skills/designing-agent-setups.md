@@ -78,7 +78,7 @@ The entry point of stablehand. It turns "make the agent work better on repo X" i
 ## Platform adaptation
 - **Access to a target repository outside the workspace** (`targets.md`).
 - **Loading the other stablehand skills.** Use the platform's explicit mechanism, never a mention in prose.
-- **Built-in exploration agent:** Claude `Explore`, Antigravity `research`, OpenCode `explore`.
+- **Built-in exploration agent:** Claude `Explore`, Antigravity `research`, OpenCode `explore`, Codex `explorer`.
 - **Validator invocation path.** Where the bundled linter lives on that platform.
 - **Locations for the blueprint rows.** Taken from the host platform card and `coexistence.md`.
 - **Argument passing for the project path.** For example Claude `$ARGUMENTS`.

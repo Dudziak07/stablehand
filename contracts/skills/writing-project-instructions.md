@@ -67,6 +67,7 @@ Write, trim or audit a project's always-loaded instructions (AGENTS.md, CLAUDE.m
   - Claude: `.claude/rules/*.md` with `paths:`.
   - Antigravity: `.agents/rules/*.md` with `trigger:`, under a 20k-token always-on budget.
   - OpenCode: AGENTS.md, plus `instructions` in `opencode.json`.
+  - Codex: `AGENTS.md` and `AGENTS.override.md` (no frontmatter, 32 KiB default cap).
 - **The fresh-session test command**, using each platform's headless runner.
 
 ## Evals

@@ -79,9 +79,9 @@ Create or improve **one** subagent or custom agent for a target repository and t
 
 ## Platform adaptation
 - **Access to a target repository outside the workspace** (`targets.md`).
-- **Agent file location and fields.** Claude `.claude/agents/*.md`; Antigravity `.agents/agents/*.md` with `tools` from the Antigravity tool list; OpenCode `.opencode/agents/<name>.md` with `mode` and `permissions`.
+- **Agent file location and fields.** Claude `.claude/agents/*.md`; Antigravity `.agents/agents/*.md` with `tools` from the Antigravity tool list; OpenCode `.opencode/agents/<name>.md` with `mode` and `permissions`; Codex `.codex/agents/*.toml` with `developer_instructions`, `sandbox_mode`, and `model_reasoning_effort`.
 - **Mapping tools and model tiers.** Abstract → platform, as in the card.
-- **Explicit delegation syntax:** `@"name (agent)"`, `@name`, `invoke_subagent`.
+- **Explicit delegation syntax:** `@"name (agent)"`, `@name`, `invoke_subagent`, or explicit spawn prompt in Codex.
 - **The real-loader check command** for the platform.
 
 ## Evals

@@ -11,7 +11,7 @@ Move a skill, agent or instruction file from one platform to another. The behavi
 
 ## Triggers
 - **Should:**
-  - "port/convert/adapt this agent/skill to OpenCode/Antigravity/Claude Code";
+  - "port/convert/adapt this agent/skill to OpenCode/Antigravity/Claude Code/Codex";
   - "make the same reviewer for our OpenCode setup";
   - "bring stablehand to a new platform".
 - **Should not:**
@@ -34,12 +34,12 @@ Move a skill, agent or instruction file from one platform to another. The behavi
    - outputs;
    - must-nots.
 3. **Map the artifact to the target platform.**
-   - **Frontmatter fields.** Use the target card's table. Drop fields the target does not support and record each one as lossy.
-   - **Tools.** Map abstract capability → target tool names or permission keys. Read-only means every write, shell and network capability is denied unless the source explicitly allowed it; a restricted source shell becomes an exact allow-list on the target.
-   - **Model tier.** `inherit`, fast or strongest.
+   - **Frontmatter fields.** Use the target card's table (including Markdown frontmatter ↔ Codex TOML for agents). Drop fields the target does not support and record each one as lossy.
+   - **Tools.** Map abstract capability → target tool names, permission keys, or Codex `sandbox_mode` (`"read-only"`, `"workspace-write"`). Read-only means every write, shell and network capability is denied unless the source explicitly allowed it; a restricted source shell becomes an exact allow-list on the target (or `lossy` where the target only has coarse sandbox modes).
+   - **Model tier.** `inherit`, fast or strongest (or Codex `model_reasoning_effort`).
    - **Invocation syntax** in the body:
-     - loading a skill (Claude Skill tool → Antigravity `/name` or read the SKILL.md → OpenCode `skill({id})`);
-     - delegation (Agent tool → `invoke_subagent` → subagent / `@name`).
+     - loading a skill (Claude Skill tool → Antigravity `/name` or read the SKILL.md → OpenCode `skill({id})` → Codex `$<skill-id>`);
+     - delegation (Agent tool → `invoke_subagent` → subagent / `@name` → Codex explicit spawn).
    - **Paths and substitutions.** Replace `${CLAUDE_SKILL_DIR}` and similar variables with paths relative to the skill folder, stated explicitly.
    - **Placement.** Use `coexistence.md` to avoid cross-loading.
 4. **Calibrate** for the target's model family (`writing-for-agents.md`): more explicit steps and output templates for DeepSeek, quoted strings for Antigravity.

@@ -7,6 +7,7 @@ Audit and upgrade existing artifacts in a target repository against the current 
 
 Reference material (in this skill's folder):
 - `references/codex.md`: current OpenAI Codex CLI fields, `.codex/agents/*.toml`, `.agents/skills/`, and sandbox modes.
+- `references/claude-code.md`, `references/antigravity.md`, `references/opencode.md`: cards for other target platforms in multi-platform repos.
 - `references/writing-for-agents.md`: current model calibration and progressive disclosure rules.
 - `references/eval-protocol.md`: A/B evals and decision rules.
 - `references/decision-guide.md`: when to keep, rewrite, or retire an agent or skill.
@@ -27,10 +28,16 @@ Reference material (in this skill's folder):
 4. **Execute approved actions** (one artifact at a time):
    - `keep`: leave unchanged.
    - `patch`: apply minimal schema/mechanic fixes, validate with `$validating-artifacts`, and re-run `artifact-reviewer`.
-   - `rewrite`: extract a <= 10-line behavior contract, write a clean replacement calibrated per `references/writing-for-agents.md`, validate, run an A/B eval in a scratch copy or git worktree via `scenario-runner` and `codex exec --ephemeral --json` (unless the user explicitly skips testing — then mark `"untested"`), and run `artifact-reviewer`.
+   - `rewrite`: extract a <= 10-line behavior contract, write a clean replacement calibrated per `references/writing-for-agents.md`, validate, run an A/B eval in a scratch copy or git worktree via `scenario-runner` and `"" | codex exec --ephemeral --trust --json --sandbox read-only --skip-git-repo-check -C "<scratch>" "<prompt>"` (on Windows PowerShell 5.1 use `codex.cmd`; on POSIX use `< /dev/null`; unless the user explicitly skips testing — then mark `"untested"`), and run `artifact-reviewer`.
    - `retire`: verify baseline passes without the artifact (or record user override), then remove it.
 5. **Update manifest.** Create or update `<target>/.stablehand/manifest.json` with `stablehand_version` and per-artifact `kind`, `platform`, `card_verified`, `target_model`, and `updated_at`, removing retired entries.
 6. **Hand over.** Summarize `Kept`, `Patched`, `Rewritten`, `Retired`, validation/review outcomes, updated manifest path, and any untested items.
+
+## Must not
+- Edit, rewrite, or delete any artifact before the user approves the upgrade plan.
+- Fail or refuse to run when `.stablehand/manifest.json` is missing.
+- Store stablehand tracking metadata inside skill or agent frontmatter.
+- Run evals in the live target checkout instead of a scratch copy or git worktree.
 
 ## Done when
 - [ ] Upgrade plan was approved before any edits
