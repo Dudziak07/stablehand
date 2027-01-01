@@ -1,13 +1,13 @@
 # Platform card: Google Antigravity
 
-Last verified: 2026-12-22. Versions checked: App 2.42.0 (changelog), IDE 2.10.0 (changelog & local), CLI `agy` 1.6.2 (local & releases).
+Last verified: 2027-01-01. Versions checked: App 2.43.1 (changelog), IDE 2.10.0 (changelog & local), CLI `agy` 1.6.7 (local & releases).
 
 Antigravity moves fast. When a detail matters and may be stale, ask the `platform-researcher` agent to re-check it.
 
 Primary sources:
 - `antigravity.google/docs` (`customization-discovery`, `skills`, `rules`, `subagents`, `plugins`, `build-plugins`, `hooks`, `mcp`, `models`, `permissions`, `sandbox`, `dynamic-workflows`, `slash-commands`, `cli/headless`, `cli/reference`, `cli/commands/agents`, `migration/workflows-to-skills`, `changelog`);
 - `antigravity.google/schemas/v1/plugin.json`;
-- local `agy` 1.6.2 (`--help`, `models`, `plugin validate --strict`, `-p ... --output-format stream-json`), plus `google-antigravity/antigravity-cli` releases through `1.6.2`;
+- local `agy` 1.6.7 (`--help`, `models`, `plugin validate --strict`, `-p ... --output-format stream-json`), plus `google-antigravity/antigravity-cli` releases through `1.6.7`;
 - the built-in `agy-customizations` and `plugin` skill docs.
 
 ## Contents
@@ -22,9 +22,9 @@ Primary sources:
 
 ## 1. Surfaces and roots
 - **Surfaces:**
-  - **App** (2.x desktop, v2.42.0; sectioned Settings under `Preferences`, `Agent`, and `System`, browser picker `Add to Chat`, trackpad pinch zoom on images, interactive in-chat automation cards, `Needs review` badge + hook command confirmation dialog for paused plugins, 16 new partner plugins, image attachments up to 2000px, Enterprise LLM Gateways Orchestrator selection, local conversation forking, personal Gemini API keys, consolidated `Request Review` permission preset, Agent Plugins 1.1.0, and OpenTelemetry export);
+  - **App** (2.x desktop, v2.43.1; enhanced file viewer, custom theme plugins via `/theme`, plugin sync between desktop app and Remote Agents, Remote Agents access on all personal Google Account plans, signed bundled Windows ripgrep/Python binaries, plus `v2.42.0` sectioned Settings, browser picker `Add to Chat`, trackpad pinch zoom, interactive automation cards, `Needs review` badge + hook command confirmation dialog, 16 new partner plugins, image attachments up to 2000px, and Enterprise LLM Gateways Orchestrator selection);
   - **IDE** (VS Code fork, actively maintained, v2.10.0; Download Logs for Support, chat link detection, optional `Ctrl+Enter`/`Cmd+Enter` send shortcut, subagent launch grouping);
-  - **CLI `agy`** (Go, closed source, near-daily releases, v1.6.2 — `agy agentview` split terminal triage workspace and shared local CLI server with `/detach` (`v1.6.0`), `/rewind`/`/undo` in `--remote-agent`, `/plugin` hook review step with `needs review` badge, context compaction lists previously read skills and reminds the agent to re-read them, up to 16 parallel-safe tool calls per turn, saved `allow` rules no longer override `ask` rules (`ask` wins), bundled Python fallback for official/org MCP plugins (`v1.5.30`), `agy acp` lazy MCP loading via `call_mcp_tool` by default (`_meta.antigravity.eagerMcpServers`), `run_workflow` `agent()` read-only `conversation_id`, `/config` `Agent Mode` `default` renamed to `request review` (`--mode` values unchanged), CRLF preservation and empty-replacement edit rejection, `agy login`/`logout` with `--status`, and `agy conversations list|clean|compact`);
+  - **CLI `agy`** (Go, closed source, near-daily releases, v1.6.7 — `/diff` in `--remote-agent` (`1.6.3`), `showHeadlessSessions` and `terminalTitle` settings (`1.6.4`), `/plugin` hooks review requiring `y`/`Y` (`1.6.4`), `model.id` and `model.quota_bucket` in status line JSON (`1.6.4`–`1.6.5`), unauthenticated `-p`/`--input-format stream-json` failing fast with login hint (`1.6.6`), `agy conversations clean --hidden --agent` with 10-minute default idle guard (`1.6.7`), `subagent: false` agents excluded from the 20,000-token customization budget (`1.6.7`), `agy plugin validate` reporting invalid `entries`/`exclude`/`inherits` keys in `hooks.json` (`1.6.7`), worktree cleanup no longer following symlinks/junctions (`1.6.7`), plus `agy agentview`, `/detach`, `/rewind` in `--remote-agent`, and up to 16 parallel-safe tool calls per turn);
   - **IDE extensions** (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode, plus any editor via **`agy acp`**);
   - **Python SDK** (`google-antigravity`).
 
@@ -131,7 +131,7 @@ Primary sources:
 - **Built-ins:** `research` (codebase exploration), `browser` (App v2.30.0+ personal accounts can launch single/parallel `browser` subagents automatically; CLI and business/enterprise use `/browser`), `self` (a clone of the caller), `image-generator`.
 - **Multi-agent orchestrators:** prefer built-ins over custom orchestrator subagents: **Orchestrator** model mode (frontier planner + fast executor), **`/run-workflow`** (Dynamic Workflows in bundled Python), **`/swarm`** (shared message board), **`/boost`** (deep reasoning, paid plans), and **`/teamwork`** (multi-milestone teams, paid plans).
 - **Limits:**
-  - nesting is capped at 10 levels;
+  - nesting is capped at **5 levels** in local sessions (reduced from 10 in CLI `v1.6.4`);
   - subagents inherit the parent's command prefixes, file scopes and sandbox settings.
 - **Transient agents:** `define_subagent` creates one at runtime.
 

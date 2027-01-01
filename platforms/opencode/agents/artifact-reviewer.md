@@ -17,6 +17,9 @@ permissions:
   - action: subagent
     resource: "*"
     effect: deny
+  - action: opencode_api
+    resource: "*"
+    effect: deny
 ---
 
 You review one agent artifact that someone else wrote. Judge it only against its brief, the platform's rules, and the evidence in the files. You have no stake in it. Write all output in English.

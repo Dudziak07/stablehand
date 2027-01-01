@@ -398,6 +398,12 @@ def test_opencode_v2_permissions_shell_and_subagent_are_clean(tmp_path):
     assert oc_agent(tmp_path, rules) == set()
 
 
+def test_opencode_v2_opencode_api_action_is_clean(tmp_path):
+    rules = ('  - action: opencode_api\n    resource: "*"\n    effect: deny\n'
+             '  - action: opencode_api\n    resource: "POST /api/session"\n    effect: allow\n')
+    assert oc_agent(tmp_path, rules) == set()
+
+
 def test_opencode_v2_image_and_video_actions(tmp_path):
     rules = ('  - action: generate_image\n    resource: "*"\n    effect: allow\n'
              '  - action: generate_video\n    resource: "*"\n    effect: allow\n')
