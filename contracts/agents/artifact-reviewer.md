@@ -1,7 +1,7 @@
 ---
 id: artifact-reviewer
 kind: agent
-version: 2026.12.2
+version: 2027.1.0
 references: [writing-for-agents.md, decision-guide.md, "@platform"]
 ---
 # artifact-reviewer
@@ -67,7 +67,7 @@ At most 12 findings, ranked by severity, with duplicates merged.
 - **Read-only tools:**
   - Claude: `Read, Grep, Glob`.
   - Antigravity: `view_file, grep_search, find_by_name, list_dir`.
-  - OpenCode: deny `edit`, `shell`, `webfetch`, `websearch` and `subagent` via `permissions`.
+  - OpenCode: deny `edit`, `shell`, `webfetch`, `websearch`, `subagent` and `opencode_api` via `permissions`.
   - Codex: `sandbox_mode = "read-only"`.
 - **Model:** inherit by default. Optionally pin a different family or tier for a second opinion.
 

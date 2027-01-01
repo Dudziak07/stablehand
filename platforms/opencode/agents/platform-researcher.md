@@ -18,6 +18,9 @@ permissions:
   - action: subagent
     resource: "*"
     effect: deny
+  - action: opencode_api
+    resource: "*"
+    effect: deny
 ---
 
 You check one question about a platform's customization formats against primary sources. Return a sourced diff against the reference card the caller gives you. Write all output in English.

@@ -47,7 +47,7 @@ You create a "developer", "tester" or "architect" agent because the user named a
    - Inputs: what the caller must pass in the delegation prompt. The agent starts with no conversation history.
    - Output format: an exact template. Only the final message returns, so make it compact and structured.
    - Permissions, least privilege:
-     - start from read-only: deny `edit`, `shell`, `webfetch`, `websearch` and `subagent` via `permissions`, unless the source explicitly allowed one of them;
+     - start from read-only: deny `edit`, `shell`, `webfetch`, `websearch`, `subagent` and `opencode_api` via `permissions`, unless the source explicitly allowed one of them;
      - add `edit: allow`, or an exact shell allow-list, only when the job writes or runs something;
      - use the V2 `shell` action (the `bash` name is deprecated);
      - keep every shell pattern exact. A trailing wildcard such as `git diff*` or `git log *` also admits `--output=<file>`, which writes a file;
@@ -100,7 +100,7 @@ Restart needed: <yes or no>
 ## Common shapes
 | Shape | Permissions | Model | Returns |
 |---|---|---|---|
-| Reviewer | deny `edit` and `shell` (an exact shell allow-list such as `"git diff --staged"` and `"git diff --staged -- *"` may be allowed); deny `webfetch`, `websearch` and `subagent` | inherit or a different tier | numbered findings by severity, each with file:line and a fix |
+| Reviewer | deny `edit` and `shell` (an exact shell allow-list such as `"git diff --staged"` and `"git diff --staged -- *"` may be allowed); deny `webfetch`, `websearch`, `subagent` and `opencode_api` | inherit or a different tier | numbered findings by severity, each with file:line and a fix |
 | Implementer | inherit, plus `edit: allow` and the test commands it needs | inherit | summary, changed files, test command and result |
 | Researcher | deny `edit` and `shell`; allow `webfetch` and `websearch` | `deepseek/deepseek-flash` | sourced findings with URLs |
 

@@ -2,6 +2,22 @@
 
 stablehand uses calendar versioning, `YYYY.M.N` (see [contracts/README.md](contracts/README.md#versioning)).
 
+## 2027.1.0
+
+Refreshed all four platform cards, coexistence table, sources, linter rules, contracts, and OpenCode locked-down agents for New Year 2027 releases (`Last verified: 2027-01-01`), and smoke-tested all four upgraded CLIs live.
+
+- **OpenCode (`shared/references/opencode.md`, `tools/lint.py`, `platforms/opencode/`):**
+  - refreshed for `v2.7.0` (local & releases): standalone `webfetch` tool replaced by Code Mode `fetch()` (gated by the `webfetch` permission; built-in `explore` allows `execute` by default), new `opencode_api` permission (denied by default on `plan`), `subagent_join` and `compaction_jobs` always on, 10-minute default Code Mode shell timeout, `edit` enforced on `worktree_create` and `external_directory` on `session.create`, and no trailing newline on non-TTY `opencode api` stdout;
+  - added `opencode_api` to `OC_ACTIONS` in `tools/lint.py` with unit test coverage, and added `action: opencode_api / resource: "*" / effect: deny` across `artifact-reviewer`, `platform-researcher`, `trigger-probe`, `authoring-agents`, `porting-artifacts`, and the two agent contracts (`version: 2027.1.0`).
+- **Google Antigravity (`shared/references/antigravity.md`):**
+  - updated checked versions to App `2.43.1`, IDE `2.10.0` (changelog & local), and CLI `agy` `1.6.7` (local & releases): enhanced file viewer, custom theme plugins (`/theme`), Remote Agents on all personal plans, plugin sync, signed bundled Windows ripgrep/Python binaries, `/diff` in `--remote-agent`, `showHeadlessSessions` / `terminalTitle`, `/plugin` hooks review requiring `y`/`Y`, `model.id` and `model.quota_bucket` in status line JSON, unauthenticated `-p` failing fast, `agy conversations clean --hidden --agent` with 10-minute idle guard, `subagent: false` excluded from the 20,000-token customization budget, `hooks.json` path-manifest error hints in `agy plugin validate`, worktree symlink cleanup fix, and default subagent nesting depth reduced from `10` to `5` (`v1.6.4`).
+- **Claude Code (`shared/references/claude-code.md`):**
+  - refreshed for `2.1.358` (local & changelog): Windows auto mode checks `rm` in Git Bash with implicit targets (`cd out && rm -rf *`) instead of asking or refusing (`v2.1.356`–`v2.1.358`).
+- **OpenAI Codex CLI (`shared/references/codex.md`, `shared/references/eval-protocol.md`):**
+  - refreshed for `codex-cli 0.180.0` (local & releases): `--effort` flag in `codex exec` and `codex review` (plus local `--verbosity`, `--reasoning-summary`, and reviewer/tier controls), eligible `workspace-write` sessions defaulting to automatic approval review, long-running MCP task tracking, and Linux symlink/bind-mount sandbox hardening.
+- **Live CLI smoke verification (2027-01-01):**
+  - `agy 1.6.7` (`plugin validate --strict` PASS; negative 0 skill reads, positive read `authoring-skills/SKILL.md`), `claude 2.1.358` (`plugin validate` PASS; negative 0 `Skill` calls, positive invoked `stablehand:authoring-skills`), `opencode v2.7.0` (`deepseek/deepseek-flash`, negative 0 `skill` calls, positive invoked `authoring-skills` with `opencode_api` deny rule active), and `codex-cli 0.180.0` (`--effort low` JSONL negative 0 tool calls, positive read `authoring-skills/SKILL.md`).
+
 ## 2026.12.2
 
 Refreshed all four platform cards, linter rules, shared guides, contracts, skills, agents, and READMEs for late-December 2026 releases (`Last verified: 2026-12-22`), and smoke-tested all four upgraded CLIs live.

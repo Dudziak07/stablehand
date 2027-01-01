@@ -139,7 +139,7 @@ OC_AGENT_KEYS = {
 OC_MODES = {"primary", "subagent", "all"}
 OC_ACTIONS = {
     "read", "edit", "glob", "grep", "shell", "subagent", "skill", "question", "webfetch",
-    "websearch", "generate_image", "generate_video", "external_directory", "execute",
+    "websearch", "generate_image", "generate_video", "external_directory", "execute", "opencode_api",
     "opencode_list_mcp_resources", "opencode_read_mcp_resource",
 }
 OC_ACTION_V1 = {

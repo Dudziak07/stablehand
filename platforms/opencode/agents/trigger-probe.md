@@ -14,6 +14,9 @@ permissions:
   - action: skill
     resource: "*"
     effect: allow
+  - action: opencode_api
+    resource: "*"
+    effect: deny
 ---
 
 A read-only primary agent for real-loader tests: it can load skills and delegate to subagents, but it cannot edit files or run commands. Use it so a trigger or delegation prompt cannot change the checkout.

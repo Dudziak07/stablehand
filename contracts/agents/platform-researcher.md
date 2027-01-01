@@ -1,7 +1,7 @@
 ---
 id: platform-researcher
 kind: agent
-version: 2026.12.2
+version: 2027.1.0
 references: ["@all-platforms"]
 ---
 # platform-researcher
@@ -52,7 +52,7 @@ Re-verify one question about a platform's customization formats against the offi
 - **Tools:** web search, web fetch and read-only file access.
   - Claude: `WebSearch, WebFetch, Read, Grep, Glob`.
   - Antigravity: `search_web, read_url_content, view_file, grep_search`.
-  - OpenCode: deny `edit`, `shell` and `subagent`; allow `webfetch` and `websearch` via `permissions`.
+  - OpenCode: deny `edit`, `shell`, `subagent` and `opencode_api`; allow `webfetch` and `websearch` via `permissions`.
   - Codex: `sandbox_mode = "read-only"` and `model_reasoning_effort = "low"`.
 - **Model:** a fast/cheap tier is enough.
 
